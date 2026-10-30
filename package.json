@@ -16,6 +16,7 @@
     "verify": "npm run build && npm run check && vitest run && npm run check:todos && npm run check:links && npm run test:e2e"
   },
   "dependencies": {
+    "@astrojs/rss": "^4.0.11",
     "@fontsource/inter": "5.3.0",
     "@fontsource/jetbrains-mono": "5.3.0",
     "@radix-ui/react-dialog": "1.3.1",
