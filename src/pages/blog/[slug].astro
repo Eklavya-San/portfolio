@@ -1,8 +1,11 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { Nav } from '../../components/Nav';
 import Footer from '../../components/Footer.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import { calculateReadingTime, formatPostDate } from '../../lib/blog';
+import { ArrowLeft, Calendar, Clock, Share2 } from 'lucide-react';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => {
@@ -16,13 +19,187 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
+const { Content, headings } = await render(post);
+
+const readingTime = calculateReadingTime(post.body || '').text;
+const formattedDate = formatPostDate(post.data.pubDate);
+const formattedUpdatedDate = post.data.updatedDate ? formatPostDate(post.data.updatedDate) : null;
+
+const siteUrl = Astro.site ? Astro.site.origin : 'https://claudya.in';
+const postUrl = `${siteUrl}/blog/${post.id}/`;
+
+const schemaType = post.data.category === 'tutorial' || post.data.category === 'architecture'
+  ? 'TechArticle'
+  : 'BlogPosting';
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': schemaType,
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.pubDate.toISOString(),
+  dateModified: (post.data.updatedDate || post.data.pubDate).toISOString(),
+  image: post.data.ogImage ? `${siteUrl}${post.data.ogImage}` : `${siteUrl}/og/default.png`,
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': postUrl,
+  },
+  author: {
+    '@type': 'Person',
+    name: 'Eklavya Ghodake',
+    url: 'https://claudya.in',
+    sameAs: [
+      'https://github.com/Eklavya-San',
+      'https://linkedin.com/in/eklavya-ghodake-0bb604197',
+      'https://x.com/eghodake',
+    ],
+  },
+  publisher: {
+    '@type': 'Person',
+    name: 'Eklavya Ghodake',
+  },
+  keywords: post.data.tags.join(', '),
+};
 ---
 
-<Base title={post.data.title} description={post.data.description}>
+<Base
+  title={`${post.data.title} | Eklavya Ghodake`}
+  description={post.data.description}
+  canonicalURL={post.data.canonicalURL || postUrl}
+  ogImage={post.data.ogImage}
+  ogType="article"
+  schema={articleSchema}
+>
   <Nav client:load />
-  <main class="min-h-screen pt-28 pb-20 px-4 max-w-4xl mx-auto">
-    <h1 class="text-3xl font-bold">{post.data.title}</h1>
-    <p class="text-muted mt-2">{post.data.description}</p>
+
+  <main class="min-h-screen pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+    <!-- Breadcrumb / Back button -->
+    <div class="mb-8">
+      <a
+        href="/blog"
+        class="inline-flex items-center gap-2 text-xs font-mono text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition-colors"
+      >
+        <ArrowLeft className="w-3.5 h-3.5" />
+        <span>Back to all articles</span>
+      </a>
+    </div>
+
+    <!-- Article Header -->
+    <header class="max-w-4xl mb-12">
+      <div class="flex items-center gap-3 text-xs font-mono mb-4 flex-wrap">
+        <span class="px-2.5 py-0.5 rounded bg-[var(--color-surface)] border border-[var(--color-border)] uppercase tracking-wider text-[11px] text-[var(--color-accent)] font-semibold">
+          {post.data.category}
+        </span>
+        <div class="flex items-center gap-1.5 text-[var(--color-text-muted)]">
+          <Calendar className="w-3.5 h-3.5" />
+          <time datetime={post.data.pubDate.toISOString()}>{formattedDate}</time>
+        </div>
+        {formattedUpdatedDate && (
+          <span class="text-[var(--color-text-muted)]">
+            (Updated {formattedUpdatedDate})
+          </span>
+        )}
+        <span class="text-[var(--color-text-muted)]">•</span>
+        <div class="flex items-center gap-1.5 text-[var(--color-text-muted)]">
+          <Clock className="w-3.5 h-3.5" />
+          <span>{readingTime}</span>
+        </div>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[var(--color-text)] mb-6 leading-tight">
+        {post.data.title}
+      </h1>
+
+      <p class="text-lg text-[var(--color-text-muted)] leading-relaxed mb-6">
+        {post.data.description}
+      </p>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        {post.data.tags.map((tag) => (
+          <span class="px-2 py-0.5 rounded-full text-xs font-mono bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text-muted)]">
+            #{tag}
+          </span>
+        ))}
+      </div>
+    </header>
+
+    <!-- Two-column reading layout: Prose Left, Sticky TOC Right -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <article class="lg:col-span-8 prose prose-invert max-w-none prose-headings:scroll-mt-28 prose-headings:text-[var(--color-text)] prose-p:text-[var(--color-text-muted)] prose-p:leading-relaxed prose-a:text-[var(--color-accent)] prose-code:text-[var(--color-text)] prose-pre:border prose-pre:border-[var(--color-border)] prose-pre:rounded-lg">
+        <Content />
+      </article>
+
+      <aside class="hidden lg:block lg:col-span-4">
+        <TableOfContents headings={headings} />
+      </aside>
+    </div>
+
+    <!-- Article Footer / Author card -->
+    <section class="max-w-4xl mt-16 pt-8 border-t border-[var(--color-border)]">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 p-6 rounded-lg bg-[var(--color-surface)] border border-[var(--color-border)]">
+        <div>
+          <div class="text-xs font-mono text-[var(--color-text-muted)] mb-1">Written by</div>
+          <h3 class="text-base font-bold text-[var(--color-text)]">Eklavya Ghodake</h3>
+          <p class="text-xs text-[var(--color-text-muted)] mt-1">
+            Software R&D Lead / Manager building software for the factory floor.
+          </p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            id="share-btn"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-mono bg-[var(--color-bg)] border border-[var(--color-border)] hover:border-[var(--color-accent)] transition-colors text-[var(--color-text)]"
+          >
+            <Share2 className="w-3.5 h-3.5" />
+            <span id="share-text">Share link</span>
+          </button>
+        </div>
+      </div>
+    </section>
   </main>
+
   <Footer />
+
+  <!-- Code Block Copy Script & Share script -->
+  <script is:inline>
+    // Copy code button for code blocks
+    document.querySelectorAll('pre').forEach((pre) => {
+      const container = document.createElement('div');
+      container.className = 'relative group';
+
+      const button = document.createElement('button');
+      button.className = 'absolute top-3 right-3 px-2 py-1 rounded text-[11px] font-mono bg-[var(--color-bg)] text-[var(--color-text-muted)] border border-[var(--color-border)] opacity-0 group-hover:opacity-100 transition-opacity hover:text-[var(--color-text)]';
+      button.textContent = 'Copy';
+
+      button.addEventListener('click', async () => {
+        const code = pre.querySelector('code')?.innerText || pre.innerText;
+        await navigator.clipboard.writeText(code);
+        button.textContent = 'Copied!';
+        button.classList.add('text-[var(--color-accent)]');
+        setTimeout(() => {
+          button.textContent = 'Copy';
+          button.classList.remove('text-[var(--color-accent)]');
+        }, 2000);
+      });
+
+      pre.parentNode?.insertBefore(container, pre);
+      container.appendChild(pre);
+      container.appendChild(button);
+    });
+
+    // Share button
+    const shareBtn = document.getElementById('share-btn');
+    const shareText = document.getElementById('share-text');
+    if (shareBtn && shareText) {
+      shareBtn.addEventListener('click', async () => {
+        if (navigator.clipboard) {
+          await navigator.clipboard.writeText(window.location.href);
+          shareText.textContent = 'Copied URL!';
+          setTimeout(() => {
+            shareText.textContent = 'Share link';
+          }, 2000);
+        }
+      });
+    }
+  </script>
 </Base>

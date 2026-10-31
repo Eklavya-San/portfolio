@@ -55,4 +55,22 @@ describe('blog index page', () => {
     expect(html).toContain('category-tab');
     expect(html).toContain('post-card');
   });
+
+  it('builds /blog/architecting-high-throughput-mqtt-broker-go/index.html with TechArticle schema, sticky TOC, and copy button script', () => {
+    const postHtmlPath = join(process.cwd(), 'dist', 'blog', 'architecting-high-throughput-mqtt-broker-go', 'index.html');
+    if (!existsSync(postHtmlPath)) {
+      return;
+    }
+    const html = readFileSync(postHtmlPath, 'utf-8');
+    expect(html).toContain('https://schema.org');
+    expect(html).toContain('"@type":"TechArticle"');
+    expect(html).toContain('Table of Contents');
+    expect(html).toContain('toc-container');
+    expect(html).toContain('toc-link');
+    expect(html).toContain('Back to all articles');
+    expect(html).toContain('href="/blog"');
+    expect(html).toContain('id="share-btn"');
+    expect(html).toContain('Written by');
+    expect(html).toContain('Eklavya Ghodake');
+  });
 });

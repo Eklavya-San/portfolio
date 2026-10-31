@@ -1,0 +1,62 @@
+---
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  headings: Heading[];
+}
+
+const { headings } = Astro.props;
+const filteredHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+{filteredHeadings.length > 0 && (
+  <nav class="toc-container sticky top-28 p-5 rounded-lg bg-[var(--color-surface)] border border-[var(--color-border)] text-xs">
+    <div class="font-mono uppercase tracking-wider text-[11px] text-[var(--color-text-muted)] font-semibold mb-3">
+      Table of Contents
+    </div>
+    <ul class="space-y-2 border-l border-[var(--color-border)]">
+      {filteredHeadings.map((heading) => (
+        <li class={heading.depth === 3 ? 'pl-5' : 'pl-3'}>
+          <a
+            href={`#${heading.slug}`}
+            class="toc-link block text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition-colors py-0.5 line-clamp-1"
+            data-target={heading.slug}
+          >
+            {heading.text}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
+
+<script is:inline>
+  // Scrollspy for TOC
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          document.querySelectorAll('.toc-link').forEach((link) => {
+            if (link.getAttribute('data-target') === id) {
+              link.classList.add('text-[var(--color-accent)]', 'font-medium', 'border-l-2', 'border-[var(--color-accent)]', '-ml-[1px]');
+              link.classList.remove('text-[var(--color-text-muted)]');
+            } else {
+              link.classList.remove('text-[var(--color-accent)]', 'font-medium', 'border-l-2', 'border-[var(--color-accent)]', '-ml-[1px]');
+              link.classList.add('text-[var(--color-text-muted)]');
+            }
+          });
+        }
+      });
+    },
+    { rootMargin: '0px 0px -65% 0px' }
+  );
+
+  document.querySelectorAll('article h2, article h3').forEach((heading) => {
+    observer.observe(heading);
+  });
+</script>
