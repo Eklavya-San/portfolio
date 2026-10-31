@@ -1,32 +1,32 @@
 import type { APIRoute } from 'astro';
+import { getCollection } from 'astro:content';
+import { generateSitemapXml, type SitemapPage } from '../lib/sitemap';
 
-const pages = [
-  { url: '', changefreq: 'weekly', priority: '1.0' },
-  { url: 'work/machinewise/', changefreq: 'monthly', priority: '0.8' },
-  { url: 'work/mqtt-go/', changefreq: 'monthly', priority: '0.8' },
-  { url: 'work/ctq-extraction/', changefreq: 'monthly', priority: '0.8' },
-  { url: 'resume/', changefreq: 'monthly', priority: '0.7' },
-];
-
-export const GET: APIRoute = ({ site }) => {
+export const GET: APIRoute = async ({ site }) => {
   const baseUrl = site ? site.origin : 'https://claudya.in';
-  const lastmod = new Date().toISOString().split('T')[0];
 
-  const urlsXml = pages
-    .map(
-      (page) => `  <url>
-    <loc>${baseUrl}/${page.url}</loc>
-    <lastmod>${lastmod}</lastmod>
-    <changefreq>${page.changefreq}</changefreq>
-    <priority>${page.priority}</priority>
-  </url>`
-    )
-    .join('\n');
+  const basePages: SitemapPage[] = [
+    { url: '', changefreq: 'weekly', priority: '1.0' },
+    { url: 'work/machinewise/', changefreq: 'monthly', priority: '0.8' },
+    { url: 'work/mqtt-go/', changefreq: 'monthly', priority: '0.8' },
+    { url: 'work/ctq-extraction/', changefreq: 'monthly', priority: '0.8' },
+    { url: 'resume/', changefreq: 'monthly', priority: '0.7' },
+    { url: 'blog/', changefreq: 'weekly', priority: '0.9' },
+  ];
 
-  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urlsXml}
-</urlset>`;
+  const posts = await getCollection('blog', ({ data }) => {
+    return import.meta.env.PROD ? !data.draft : true;
+  });
+
+  const blogPages: SitemapPage[] = posts.map((post) => ({
+    url: `blog/${post.id}/`,
+    changefreq: 'monthly',
+    priority: '0.8',
+    lastmod: (post.data.updatedDate ?? post.data.pubDate).toISOString().split('T')[0],
+  }));
+
+  const allPages = [...basePages, ...blogPages];
+  const sitemap = generateSitemapXml(baseUrl, allPages);
 
   return new Response(sitemap, {
     headers: {
