@@ -12,6 +12,7 @@ const NAV_LINKS = [
   { id: 'experience', label: 'Experience', desktopLabel: 'Experience', href: '/#experience' },
   { id: 'applied-ai', label: 'AI', desktopLabel: 'Applied AI', href: '/#applied-ai' },
   { id: 'skills', label: 'Skills', desktopLabel: 'Skills', href: '/#skills' },
+  { id: 'blog', label: 'Blog', desktopLabel: 'Blog', href: '/blog' },
 ] as const;
 
 export function Nav({ resumeUrl = '/Eklavya_Ghodake_Resume.pdf' }: NavProps) {
@@ -22,6 +23,16 @@ export function Nav({ resumeUrl = '/Eklavya_Ghodake_Resume.pdf' }: NavProps) {
   useEffect(() => {
     if (typeof navigator !== 'undefined') {
       setIsMac(/(Mac|iPhone|iPod|iPad)/i.test(navigator.platform || navigator.userAgent));
+    }
+
+    if (typeof window !== 'undefined' && window.location.pathname.startsWith('/blog')) {
+      setActiveSection('blog');
+      const handleScroll = () => {
+        setIsScrolled(window.scrollY > 30);
+      };
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+      return () => window.removeEventListener('scroll', handleScroll);
     }
 
     const handleScroll = () => {

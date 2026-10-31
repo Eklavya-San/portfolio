@@ -1,0 +1,80 @@
+---
+import { getCollection } from 'astro:content';
+import { calculateReadingTime, formatPostDate } from '../lib/blog';
+import { ArrowRight, BookOpen, Clock } from 'lucide-react';
+
+const posts = await getCollection('blog', ({ data }) => {
+  return import.meta.env.PROD ? !data.draft : true;
+});
+
+const latestPosts = posts
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+---
+
+{latestPosts.length > 0 && (
+  <section id="blog-teaser" class="py-20 border-t border-[var(--color-border)]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-accent)] text-xs font-mono uppercase tracking-wider mb-3">
+            <BookOpen className="w-3.5 h-3.5" />
+            <span>Articles & Tutorials</span>
+          </div>
+          <h2 class="text-3xl font-bold tracking-tight text-[var(--color-text)]">
+            Latest Engineering Notes
+          </h2>
+          <p class="text-sm text-[var(--color-text-muted)] mt-2 max-w-xl">
+            In-depth guides on high-throughput telemetry, industrial IoT architectures, and applied AI on the factory floor.
+          </p>
+        </div>
+        <a
+          href="/blog"
+          class="inline-flex items-center gap-1 text-xs font-mono text-[var(--color-accent)] hover:underline mt-4 sm:mt-0"
+        >
+          <span>View all articles</span>
+          <ArrowRight className="w-3.5 h-3.5" />
+        </a>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {latestPosts.map((post) => {
+          const readingTime = calculateReadingTime(post.body || '').text;
+          const formattedDate = formatPostDate(post.data.pubDate);
+          return (
+            <article class="group relative flex flex-col p-6 rounded-lg bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-accent)] transition-all">
+              <div class="flex items-center justify-between text-xs font-mono text-[var(--color-text-muted)] mb-3">
+                <span class="px-2 py-0.5 rounded bg-[var(--color-bg)] border border-[var(--color-border)] uppercase tracking-wider text-[10px] text-[var(--color-accent)] font-semibold">
+                  {post.data.category}
+                </span>
+                <div class="flex items-center gap-1.5">
+                  <Clock className="w-3 h-3" />
+                  <span>{readingTime}</span>
+                </div>
+              </div>
+
+              <h3 class="text-lg font-bold text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors mb-2 line-clamp-2">
+                <a href={`/blog/${post.id}/`}>
+                  <span class="absolute inset-0" aria-hidden="true" />
+                  {post.data.title}
+                </a>
+              </h3>
+
+              <p class="text-xs text-[var(--color-text-muted)] leading-relaxed mb-4 line-clamp-3 flex-grow">
+                {post.data.description}
+              </p>
+
+              <div class="flex items-center justify-between text-xs font-mono text-[var(--color-text-muted)] pt-3 border-t border-[var(--color-border)] mt-auto">
+                <time datetime={post.data.pubDate.toISOString()}>{formattedDate}</time>
+                <span class="text-[var(--color-accent)] group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+                  <span>Read</span>
+                  <ArrowRight className="w-3 h-3" />
+                </span>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+)}

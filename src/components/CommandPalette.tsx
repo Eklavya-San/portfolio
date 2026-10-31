@@ -13,6 +13,7 @@ import {
   X,
   Command,
   Sun,
+  BookOpen,
 } from 'lucide-react';
 import { profileLinks } from '../data/profile';
 import { toggleTheme } from '../lib/theme';
@@ -20,6 +21,8 @@ import { toggleTheme } from '../lib/theme';
 interface CommandItem {
   id: string;
   title: string;
+  label?: string;
+  shortcut?: string;
   category: 'Navigation' | 'Actions' | 'Social';
   description?: string;
   icon: ReactNode;
@@ -101,6 +104,19 @@ export function CommandPalette() {
         icon: <Mail className="w-4 h-4 text-cyan-400" />,
         action: () => {
           window.location.hash = '#contact';
+        },
+      },
+      {
+        id: 'blog',
+        title: 'Blog & Tutorials',
+        label: 'Blog & Tutorials',
+        shortcut: 'G B',
+        category: 'Navigation',
+        description: 'Articles, architecture deep dives, and industrial IoT notes',
+        keywords: ['blog', 'articles', 'tutorials', 'writing', 'posts', 'guides', 'notes'],
+        icon: <BookOpen className="w-4 h-4 text-amber-400" />,
+        action: () => {
+          window.location.href = '/blog';
         },
       },
       {
