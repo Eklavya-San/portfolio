@@ -13,6 +13,7 @@ interface Props {
   description?: string;
   ogImage?: string;
   ogType?: string;
+  canonicalURL?: string;
   schema?: Record<string, any>;
 }
 
@@ -21,11 +22,12 @@ const {
   description = 'I build software for the factory floor: real-time telemetry, distributed streaming pipelines, and AI that reads engineering drawings.',
   ogImage = '/og/default.png',
   ogType = 'website',
+  canonicalURL: customCanonicalURL,
   schema,
 } = Astro.props;
 
 const siteUrl = Astro.site ? Astro.site.origin : 'https://claudya.in';
-const canonicalURL = new URL(Astro.url.pathname, siteUrl).href;
+const canonicalURL = customCanonicalURL || new URL(Astro.url.pathname, siteUrl).href;
 const fullOgImageUrl = ogImage.startsWith('http') ? ogImage : new URL(ogImage, siteUrl).href;
 
 const defaultSchema = {

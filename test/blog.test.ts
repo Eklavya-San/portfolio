@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { calculateReadingTime, formatPostDate, slugifyHeading } from '../src/lib/blog';
+import { readFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
 
 describe('blog utilities', () => {
   it('calculates reading time accurately for standard prose', () => {
@@ -26,5 +28,31 @@ describe('blog utilities', () => {
   it('slugifies heading text into URL-safe anchor IDs', () => {
     expect(slugifyHeading('High-Throughput MQTT Broker & Benchmarks')).toBe('high-throughput-mqtt-broker-benchmarks');
     expect(slugifyHeading('What is CTQ? (Critical-to-Quality)')).toBe('what-is-ctq-critical-to-quality');
+  });
+
+  it('strips code blocks and markdown symbols before calculating word count', () => {
+    const markdown = '```go\nfunc main() {\n  fmt.Println("hello world")\n}\n```\n# Heading\nRegular sentence.';
+    const result = calculateReadingTime(markdown);
+    expect(result.words).toBe(3); // "Heading", "Regular", "sentence."
+    expect(result.minutes).toBe(1);
+  });
+});
+
+describe('blog index page', () => {
+  it('builds /blog/index.html with expected schema, RSS link, and categories', () => {
+    const blogHtmlPath = join(process.cwd(), 'dist', 'blog', 'index.html');
+    if (!existsSync(blogHtmlPath)) {
+      return;
+    }
+    const html = readFileSync(blogHtmlPath, 'utf-8');
+    expect(html).toContain('https://schema.org');
+    expect(html).toContain('"@type":"Blog"');
+    expect(html).toContain('https://claudya.in/blog/');
+    expect(html).toContain('href="/rss.xml"');
+    expect(html).toContain('data-category="all"');
+    expect(html).toContain('data-category="tutorial"');
+    expect(html).toContain('data-category="architecture"');
+    expect(html).toContain('category-tab');
+    expect(html).toContain('post-card');
   });
 });

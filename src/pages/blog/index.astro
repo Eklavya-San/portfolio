@@ -1,0 +1,191 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { Nav } from '../../components/Nav';
+import Footer from '../../components/Footer.astro';
+import { calculateReadingTime, formatPostDate } from '../../lib/blog';
+import { Rss, ArrowRight, BookOpen, Tag } from 'lucide-react';
+
+const allPosts = await getCollection('blog', ({ data }) => {
+  return import.meta.env.PROD ? !data.draft : true;
+});
+
+const sortedPosts = allPosts.sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const categories = ['all', 'tutorial', 'how-to', 'finding', 'architecture', 'notes'] as const;
+
+const postsWithMeta = sortedPosts.map((post) => ({
+  ...post,
+  readingTime: calculateReadingTime(post.body || '').text,
+  formattedDate: formatPostDate(post.data.pubDate),
+}));
+
+const blogSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: 'Eklavya Ghodake — Technical Blog & Tutorials',
+  url: 'https://claudya.in/blog/',
+  description: 'Technical findings, tutorials, and system architectures on high-throughput telemetry, MQTT, and industrial AI.',
+  author: {
+    '@type': 'Person',
+    name: 'Eklavya Ghodake',
+    url: 'https://claudya.in',
+  },
+};
+---
+
+<Base
+  title="Blog & Tutorials | Eklavya Ghodake — Industrial Software & Distributed Systems"
+  description="Technical guides, how-to articles, and engineering findings on high-throughput MQTT telemetry, industrial IoT, and Computer Vision AI."
+  canonicalURL="https://claudya.in/blog/"
+  schema={blogSchema}
+>
+  <Nav client:load />
+
+  <main class="min-h-screen pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+    <!-- Breadcrumb & Feed Link -->
+    <div class="flex items-center justify-between pb-6 border-b border-[var(--color-border)] mb-8">
+      <div class="flex items-center gap-2 text-xs font-mono text-[var(--color-text-muted)]">
+        <a href="/" class="hover:text-[var(--color-accent)] transition-colors">home</a>
+        <span>/</span>
+        <span class="text-[var(--color-text)]">blog</span>
+      </div>
+      <a
+        href="/rss.xml"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 px-3 py-1 rounded text-xs font-mono bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-accent)] hover:border-[var(--color-accent)] transition-colors"
+        title="Subscribe via RSS"
+      >
+        <Rss className="w-3.5 h-3.5" />
+        <span>RSS Feed</span>
+      </a>
+    </div>
+
+    <!-- Header Section -->
+    <header class="mb-12">
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-accent)] text-xs font-mono uppercase tracking-wider mb-4">
+        <BookOpen className="w-3.5 h-3.5" />
+        <span>Knowledge Base</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[var(--color-text)] mb-4">
+        Engineering Notes, Tutorials & Findings
+      </h1>
+      <p class="text-base sm:text-lg text-[var(--color-text-muted)] max-w-3xl leading-relaxed">
+        Deep dives into high-throughput telemetry, real-time distributed systems, and computer vision models deployed on actual factory floors.
+      </p>
+    </header>
+
+    <!-- Category Filter Bar (Client-side fast tab filtering) -->
+    <section class="mb-10">
+      <div class="flex items-center gap-2 overflow-x-auto pb-2 border-b border-[var(--color-border)]" id="category-tabs">
+        {categories.map((cat, idx) => (
+          <button
+            type="button"
+            data-category={cat}
+            class={`category-tab px-3 py-1.5 rounded-full text-xs font-mono transition-colors capitalize ${
+              idx === 0
+                ? 'bg-[var(--color-text)] text-[var(--color-bg)] font-semibold'
+                : 'bg-[var(--color-surface)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] border border-[var(--color-border)]'
+            }`}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+    </section>
+
+    <!-- Post Listing -->
+    <section class="grid gap-6 md:grid-cols-2" id="posts-grid">
+      {postsWithMeta.map((post) => (
+        <article
+          data-category={post.data.category}
+          data-tags={post.data.tags.join(',')}
+          class="post-card group relative flex flex-col p-6 rounded-lg bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-accent)] transition-all duration-200"
+        >
+          <!-- Metadata strip -->
+          <div class="flex items-center justify-between text-xs font-mono text-[var(--color-text-muted)] mb-3">
+            <span class="px-2 py-0.5 rounded bg-[var(--color-bg)] border border-[var(--color-border)] uppercase tracking-wider text-[10px] text-[var(--color-accent)] font-semibold">
+              {post.data.category}
+            </span>
+            <div class="flex items-center gap-2">
+              <time datetime={post.data.pubDate.toISOString()}>{post.formattedDate}</time>
+              <span>•</span>
+              <span>{post.readingTime}</span>
+            </div>
+          </div>
+
+          <!-- Title & Description -->
+          <h2 class="text-xl font-bold text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors mb-2">
+            <a href={`/blog/${post.id}/`} class="focus:outline-none">
+              <span class="absolute inset-0" aria-hidden="true" />
+              {post.data.title}
+            </a>
+          </h2>
+          <p class="text-sm text-[var(--color-text-muted)] leading-relaxed mb-4 flex-grow line-clamp-3">
+            {post.data.description}
+          </p>
+
+          <!-- Tags & Read Link -->
+          <div class="flex items-center justify-between pt-4 border-t border-[var(--color-border)] mt-auto">
+            <div class="flex items-center gap-1.5 flex-wrap z-10">
+              {post.data.tags.slice(0, 3).map((tag) => (
+                <span class="inline-flex items-center gap-1 text-[11px] font-mono text-[var(--color-text-muted)]">
+                  <Tag className="w-3 h-3 opacity-60" />
+                  {tag}
+                </span>
+              ))}
+            </div>
+            <span class="inline-flex items-center gap-1 text-xs font-mono text-[var(--color-accent)] group-hover:translate-x-1 transition-transform">
+              <span>Read</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </span>
+          </div>
+        </article>
+      ))}
+    </section>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden text-center py-16 border border-dashed border-[var(--color-border)] rounded-lg mt-6">
+      <p class="text-sm font-mono text-[var(--color-text-muted)]">No articles found in this category.</p>
+    </div>
+  </main>
+
+  <Footer />
+
+  <!-- Client-side filtering script -->
+  <script is:inline>
+    const tabs = document.querySelectorAll('.category-tab');
+    const cards = document.querySelectorAll('.post-card');
+    const emptyState = document.getElementById('empty-state');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const cat = tab.getAttribute('data-category');
+
+        // Update active tab styles
+        tabs.forEach((t) => {
+          t.className = 'category-tab px-3 py-1.5 rounded-full text-xs font-mono transition-colors capitalize bg-[var(--color-surface)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] border border-[var(--color-border)]';
+        });
+        tab.className = 'category-tab px-3 py-1.5 rounded-full text-xs font-mono transition-colors capitalize bg-[var(--color-text)] text-[var(--color-bg)] font-semibold';
+
+        let visibleCount = 0;
+        cards.forEach((card) => {
+          const cardCat = card.getAttribute('data-category');
+          if (cat === 'all' || cardCat === cat) {
+            card.style.display = 'flex';
+            visibleCount++;
+          } else {
+            card.style.display = 'none';
+          }
+        });
+
+        if (emptyState) {
+          emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+      });
+    });
+  </script>
+</Base>
