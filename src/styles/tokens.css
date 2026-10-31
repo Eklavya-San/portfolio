@@ -84,6 +84,9 @@ html.light {
   /* Fonts */
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Aliases */
+  --color-text-muted: var(--muted);
 }
 
 @theme {
@@ -94,6 +97,7 @@ html.light {
   --color-border-subtle: var(--border-subtle);
   --color-border-focus: var(--border-focus);
   --color-text: var(--text);
+  --color-text-muted: var(--muted);
   --color-muted: var(--muted);
   --color-muted-dark: var(--muted-dark);
   --color-accent: var(--accent);
@@ -130,6 +134,11 @@ body {
   color: var(--text);
   margin: 0;
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Article heading scroll offset to prevent fixed header occlusion */
+article :is(h2, h3) {
+  scroll-margin-top: 7rem;
 }
 
 /* Light mode utility mappings for high-contrast presentation */

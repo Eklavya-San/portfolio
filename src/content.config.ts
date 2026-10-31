@@ -13,7 +13,7 @@ const blog = defineCollection({
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
     ogImage: z.string().optional(),
-    canonicalURL: z.string().url().optional(),
+    canonicalURL: z.string().optional(),
   }),
 });
 

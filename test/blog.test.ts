@@ -53,10 +53,12 @@ describe('blog index page', () => {
     expect(html).toContain('data-category="tutorial"');
     expect(html).toContain('data-category="architecture"');
     expect(html).toContain('category-tab');
+    expect(html).toContain('role="tab"');
+    expect(html).toContain('aria-selected="true"');
     expect(html).toContain('post-card');
   });
 
-  it('builds /blog/architecting-high-throughput-mqtt-broker-go/index.html with TechArticle schema, sticky TOC, and copy button script', () => {
+  it('builds /blog/architecting-high-throughput-mqtt-broker-go/index.html with TechArticle schema, sticky TOC, scroll margin, and next link', () => {
     const postHtmlPath = join(process.cwd(), 'dist', 'blog', 'architecting-high-throughput-mqtt-broker-go', 'index.html');
     if (!existsSync(postHtmlPath)) {
       return;
@@ -72,5 +74,20 @@ describe('blog index page', () => {
     expect(html).toContain('id="share-btn"');
     expect(html).toContain('Written by');
     expect(html).toContain('Eklavya Ghodake');
+    expect(html).toContain('scroll-margin-top:7rem');
+    expect(html).toContain('focus-visible:opacity-100');
+    expect(html).toContain('Next Article');
+    expect(html).toContain('rel="next"');
+  });
+
+  it('builds /blog/extracting-ctq-dimensions-engineering-drawings-cv-llm/index.html with previous link', () => {
+    const postHtmlPath = join(process.cwd(), 'dist', 'blog', 'extracting-ctq-dimensions-engineering-drawings-cv-llm', 'index.html');
+    if (!existsSync(postHtmlPath)) {
+      return;
+    }
+    const html = readFileSync(postHtmlPath, 'utf-8');
+    expect(html).toContain('Previous Article');
+    expect(html).toContain('rel="prev"');
+    expect(html).toContain('Architecting a High-Throughput MQTT Broker');
   });
 });

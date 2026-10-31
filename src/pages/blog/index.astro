@@ -80,10 +80,14 @@ const blogSchema = {
 
     <!-- Category Filter Bar (Client-side fast tab filtering) -->
     <section class="mb-10">
-      <div class="flex items-center gap-2 overflow-x-auto pb-2 border-b border-[var(--color-border)]" id="category-tabs">
+      <div class="flex items-center gap-2 overflow-x-auto pb-2 border-b border-[var(--color-border)]" id="category-tabs" role="tablist" aria-label="Filter articles by category">
         {categories.map((cat, idx) => (
           <button
             type="button"
+            role="tab"
+            id={`tab-${cat}`}
+            aria-selected={idx === 0 ? "true" : "false"}
+            aria-controls="posts-grid"
             data-category={cat}
             class={`category-tab px-3 py-1.5 rounded-full text-xs font-mono transition-colors capitalize ${
               idx === 0
@@ -161,31 +165,62 @@ const blogSchema = {
     const cards = document.querySelectorAll('.post-card');
     const emptyState = document.getElementById('empty-state');
 
+    function setActiveCategory(cat, updateHistory = true) {
+      let matchedTab = null;
+      tabs.forEach((tab) => {
+        const isMatch = tab.getAttribute('data-category') === cat;
+        if (isMatch) matchedTab = tab;
+        tab.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        if (isMatch) {
+          tab.className = 'category-tab px-3 py-1.5 rounded-full text-xs font-mono transition-colors capitalize bg-[var(--color-text)] text-[var(--color-bg)] font-semibold';
+        } else {
+          tab.className = 'category-tab px-3 py-1.5 rounded-full text-xs font-mono transition-colors capitalize bg-[var(--color-surface)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] border border-[var(--color-border)]';
+        }
+      });
+
+      // If requested category tab doesn't exist, fallback to 'all'
+      if (!matchedTab && cat !== 'all') {
+        setActiveCategory('all', updateHistory);
+        return;
+      }
+
+      let visibleCount = 0;
+      cards.forEach((card) => {
+        const cardCat = card.getAttribute('data-category');
+        if (cat === 'all' || cardCat === cat) {
+          card.style.display = 'flex';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      if (emptyState) {
+        emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+      }
+
+      if (updateHistory) {
+        const url = new URL(window.location.href);
+        if (cat === 'all') {
+          url.searchParams.delete('category');
+        } else {
+          url.searchParams.set('category', cat);
+        }
+        window.history.replaceState({}, '', url.toString());
+      }
+    }
+
     tabs.forEach((tab) => {
       tab.addEventListener('click', () => {
         const cat = tab.getAttribute('data-category');
-
-        // Update active tab styles
-        tabs.forEach((t) => {
-          t.className = 'category-tab px-3 py-1.5 rounded-full text-xs font-mono transition-colors capitalize bg-[var(--color-surface)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] border border-[var(--color-border)]';
-        });
-        tab.className = 'category-tab px-3 py-1.5 rounded-full text-xs font-mono transition-colors capitalize bg-[var(--color-text)] text-[var(--color-bg)] font-semibold';
-
-        let visibleCount = 0;
-        cards.forEach((card) => {
-          const cardCat = card.getAttribute('data-category');
-          if (cat === 'all' || cardCat === cat) {
-            card.style.display = 'flex';
-            visibleCount++;
-          } else {
-            card.style.display = 'none';
-          }
-        });
-
-        if (emptyState) {
-          emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
-        }
+        if (cat) setActiveCategory(cat, true);
       });
     });
+
+    // On page load, read URL param if present
+    const initialCategory = new URLSearchParams(window.location.search).get('category');
+    if (initialCategory) {
+      setActiveCategory(initialCategory, false);
+    }
   </script>
 </Base>

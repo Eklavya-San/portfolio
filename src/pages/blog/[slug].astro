@@ -5,20 +5,28 @@ import { Nav } from '../../components/Nav';
 import Footer from '../../components/Footer.astro';
 import TableOfContents from '../../components/TableOfContents.astro';
 import { calculateReadingTime, formatPostDate } from '../../lib/blog';
-import { ArrowLeft, Calendar, Clock, Share2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Calendar, Clock, Share2 } from 'lucide-react';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => {
     return import.meta.env.PROD ? !data.draft : true;
   });
 
-  return posts.map((post) => ({
+  const sortedPosts = [...posts].sort(
+    (a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf()
+  );
+
+  return sortedPosts.map((post, index) => ({
     params: { slug: post.id },
-    props: { post },
+    props: {
+      post,
+      prevPost: index > 0 ? sortedPosts[index - 1] : null,
+      nextPost: index < sortedPosts.length - 1 ? sortedPosts[index + 1] : null,
+    },
   }));
 }
 
-const { post } = Astro.props;
+const { post, prevPost, nextPost } = Astro.props;
 const { Content, headings } = await render(post);
 
 const readingTime = calculateReadingTime(post.body || '').text;
@@ -134,8 +142,47 @@ const articleSchema = {
       </aside>
     </div>
 
+    <!-- Previous / Next Navigation -->
+    {(prevPost || nextPost) && (
+      <nav aria-label="Article navigation" class="max-w-4xl mt-16 pt-8 border-t border-[var(--color-border)] grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {prevPost ? (
+          <a
+            href={`/blog/${prevPost.id}/`}
+            class="group flex flex-col p-4 rounded-lg bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-accent)] transition-all"
+            rel="prev"
+          >
+            <div class="flex items-center gap-1.5 text-xs font-mono text-[var(--color-text-muted)] group-hover:text-[var(--color-accent)] transition-colors mb-2">
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Previous Article</span>
+            </div>
+            <span class="text-sm font-semibold text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors line-clamp-2">
+              {prevPost.data.title}
+            </span>
+          </a>
+        ) : (
+          <div class="hidden sm:block" />
+        )}
+
+        {nextPost && (
+          <a
+            href={`/blog/${nextPost.id}/`}
+            class="group flex flex-col items-start sm:items-end text-left sm:text-right p-4 rounded-lg bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-accent)] transition-all"
+            rel="next"
+          >
+            <div class="flex items-center gap-1.5 text-xs font-mono text-[var(--color-text-muted)] group-hover:text-[var(--color-accent)] transition-colors mb-2">
+              <span>Next Article</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </div>
+            <span class="text-sm font-semibold text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors line-clamp-2">
+              {nextPost.data.title}
+            </span>
+          </a>
+        )}
+      </nav>
+    )}
+
     <!-- Article Footer / Author card -->
-    <section class="max-w-4xl mt-16 pt-8 border-t border-[var(--color-border)]">
+    <section class="max-w-4xl mt-8 pt-8 border-t border-[var(--color-border)]">
       <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 p-6 rounded-lg bg-[var(--color-surface)] border border-[var(--color-border)]">
         <div>
           <div class="text-xs font-mono text-[var(--color-text-muted)] mb-1">Written by</div>
@@ -168,7 +215,7 @@ const articleSchema = {
       container.className = 'relative group';
 
       const button = document.createElement('button');
-      button.className = 'absolute top-3 right-3 px-2 py-1 rounded text-[11px] font-mono bg-[var(--color-bg)] text-[var(--color-text-muted)] border border-[var(--color-border)] opacity-0 group-hover:opacity-100 transition-opacity hover:text-[var(--color-text)]';
+      button.className = 'absolute top-3 right-3 px-2 py-1 rounded text-[11px] font-mono bg-[var(--color-bg)] text-[var(--color-text-muted)] border border-[var(--color-border)] opacity-0 group-hover:opacity-100 focus:opacity-100 focus-visible:opacity-100 transition-opacity hover:text-[var(--color-text)]';
       button.textContent = 'Copy';
 
       button.addEventListener('click', async () => {
@@ -202,4 +249,10 @@ const articleSchema = {
       });
     }
   </script>
+
+  <style is:global>
+    article :is(h2, h3) {
+      scroll-margin-top: 7rem;
+    }
+  </style>
 </Base>
