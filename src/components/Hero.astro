@@ -11,33 +11,29 @@ const linkedinUrl = profile.links.linkedin.startsWith('http')
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
     {/* Left Column: Identity, Positioning, Bio, CTAs, Socials */}
     <div class="lg:col-span-7 space-y-6">
-      {/* Availability Pill & Eyebrow */}
-      <div class="space-y-3">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] shadow-xs">
-          <span class="w-2 h-2 rounded-full bg-[#5ca54a]" aria-hidden="true"></span>
-          <span>Building at the intersection of software &amp; AI</span>
-        </div>
-
-        <div class="text-xs text-[var(--muted)] font-medium flex items-center gap-2">
-          <span>Manager — Software R&amp;D · Full-stack · Applied AI</span>
-        </div>
+      {/* Editorial Kicker */}
+      <div>
+        <p class="inline-flex items-center gap-2 text-[11.5px] font-mono tracking-[0.16em] uppercase text-[var(--muted)]">
+          <i class="w-1.5 h-1.5 rounded-full bg-[var(--accent)] not-italic"></i>
+          Software · Distributed Systems · Applied AI
+        </p>
       </div>
 
-      {/* Primary <h1> Editorial Headline with Marker Highlight */}
-      <div class="space-y-3">
+      {/* Primary <h1> Editorial Headline & Lede */}
+      <div class="space-y-4">
         <h1
           id="hero-heading"
-          class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-[var(--text)] leading-[1.02]"
+          class="font-display font-medium text-5xl sm:text-7xl lg:text-8xl tracking-[-0.04em] text-[var(--text)] leading-[0.96]"
         >
-          I build software for <span class="highlight-marker">complex worlds.</span>
+          I build software for <span class="text-[var(--accent)] underline decoration-[var(--border)] underline-offset-8">complex worlds.</span>
         </h1>
-        <p class="text-lg sm:text-xl font-medium text-[var(--text)] leading-snug max-w-xl">
-          I'm <strong class="font-bold">{profile.name}</strong> — {profile.positioning}
+        <p class="max-w-2xl text-base sm:text-lg text-[var(--muted)] leading-relaxed font-sans">
+          I'm <strong class="font-medium text-[var(--text)]">{profile.name}</strong> — {profile.positioning}
         </p>
       </div>
 
       {/* 2-Sentence Bio from profile.ts */}
-      <div class="space-y-2 text-sm sm:text-base text-[var(--muted)] max-w-xl leading-relaxed">
+      <div class="space-y-2 max-w-2xl text-sm sm:text-base text-[var(--muted)] leading-relaxed font-sans">
         <p>{profile.bio[0]}</p>
         <p>{profile.bio[1]}</p>
       </div>
@@ -46,7 +42,7 @@ const linkedinUrl = profile.links.linkedin.startsWith('http')
       <div class="pt-2 flex flex-wrap items-center gap-3">
         <a
           href="#work"
-          class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-bold bg-[#c8f169] text-[#14221f] hover:bg-[#d8f88f] transition-colors duration-200 shadow-md shadow-lime-950/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c8f169]"
+          class="inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full font-sans font-medium text-xs sm:text-sm bg-[var(--accent)] text-[var(--on-accent)] hover:bg-[var(--accent-hover)] transition-colors duration-200 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
         >
           <span>Explore open-source work</span>
           <span class="text-sm">↗</span>
@@ -54,7 +50,7 @@ const linkedinUrl = profile.links.linkedin.startsWith('http')
 
         <a
           href="#experience"
-          class="inline-flex items-center gap-2 px-5 py-3.5 rounded-full text-sm font-medium border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--border-focus)] hover:bg-[var(--surface-hover)] transition-colors duration-200"
+          class="inline-flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-full font-sans font-medium text-xs sm:text-sm border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--border-focus)] hover:bg-[var(--surface-hover)] transition-colors duration-200"
         >
           <span>My experience</span>
           <span class="text-sm">↓</span>
@@ -64,7 +60,7 @@ const linkedinUrl = profile.links.linkedin.startsWith('http')
           href="/Eklavya_Ghodake_Resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-5 py-3.5 rounded-full text-sm font-medium border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--border-focus)] hover:bg-[var(--surface-hover)] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+          class="inline-flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-full font-sans font-medium text-xs sm:text-sm border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--border-focus)] hover:bg-[var(--surface-hover)] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
         >
           <span>Résumé</span>
           <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

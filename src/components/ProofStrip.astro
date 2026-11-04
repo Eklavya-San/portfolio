@@ -26,7 +26,7 @@ function parseMetric(val: string): ParsedMetricConfig {
 ---
 
 <section class="w-full my-6 sm:my-8" aria-label="Key Engineering Proof Metrics">
-  <div class="rounded-3xl border border-[var(--border)] bg-[var(--surface)]/80 backdrop-blur-xs p-5 sm:p-6 lg:p-8 shadow-xl shadow-black/40">
+  <div class="rounded-3xl border border-[var(--border)] bg-[var(--surface)]/80 backdrop-blur-xs p-5 sm:p-6 lg:p-8 shadow-xs">
     <div class="flex items-center gap-2 mb-6">
       <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"></span>
       <h2 class="text-sm font-semibold text-[var(--muted)]">
@@ -39,11 +39,11 @@ function parseMetric(val: string): ParsedMetricConfig {
         const config = parseMetric(metric.value);
         return (
           <div
-            class="group rounded-2xl p-5 border border-white/5 bg-black/25 hover:border-[var(--accent)]/30 hover:bg-black/40 transition-colors duration-200 flex flex-col justify-between"
+            class="group rounded-2xl p-5 border border-[var(--border-subtle)] bg-[var(--surface-hover)]/40 hover:border-[var(--accent)]/30 hover:bg-[var(--surface-hover)]/70 transition-colors duration-200 flex flex-col justify-between"
           >
             <div>
               <div
-                class="metric-value-animate text-3xl sm:text-4xl font-mono font-bold text-[var(--accent)] tracking-tight"
+                class="metric-value-animate text-3xl sm:text-4xl font-display font-medium text-[var(--accent)] tracking-[-0.03em] tabular-nums"
                 data-target={config.target}
                 data-prefix={config.prefix}
                 data-suffix={config.suffix}

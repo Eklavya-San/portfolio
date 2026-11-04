@@ -1,6 +1,10 @@
 import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { metrics } from '../src/data/metrics';
 import { profile } from '../src/data/profile';
+
+const ROOT_DIR = process.cwd();
 
 describe('Nav and Identity Invariants', () => {
   it('profile name is Eklavya Ghodake and brand is claudya.in', () => {
@@ -120,3 +124,18 @@ describe('Command Palette Filter Logic', () => {
     expect(filterItems('')).toHaveLength(6);
   });
 });
+
+describe('Hero and Masthead Typography', () => {
+  it('hero renders with Bricolage Grotesque display styling and kicker pattern', () => {
+    const content = readFileSync(join(ROOT_DIR, 'src/components/Hero.astro'), 'utf-8');
+    expect(content).toContain('font-display');
+    expect(content).toContain('tracking-[-0.04em]');
+  });
+
+  it('proof strip renders tabular numbers with display styling', () => {
+    const content = readFileSync(join(ROOT_DIR, 'src/components/ProofStrip.astro'), 'utf-8');
+    expect(content).toContain('font-display');
+    expect(content).toContain('tabular-nums');
+  });
+});
+
