@@ -2,11 +2,13 @@ import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-describe('Repository README', () => {
+describe('Repository README & License', () => {
   const readmePath = join(process.cwd(), 'README.md');
+  const licensePath = join(process.cwd(), 'LICENSE');
 
   it('exists at the repository root', () => {
     expect(existsSync(readmePath)).toBe(true);
+    expect(existsSync(licensePath)).toBe(true);
   });
 
   it('contains core badges, live links, and performance metrics', () => {
