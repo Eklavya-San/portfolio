@@ -1,5 +1,7 @@
 # Stage 1: Build the static Astro site
-FROM node:22-alpine AS builder
+# Using --platform=$BUILDPLATFORM compiles static assets natively on the host runner,
+# avoiding slow and crash-prone QEMU emulation for Node.js V8 on emulated arm64.
+FROM --platform=$BUILDPLATFORM node:24-alpine AS builder
 
 WORKDIR /app
 
