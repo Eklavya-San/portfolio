@@ -1,5 +1,9 @@
 import { describe, it, expect, beforeEach, beforeAll, afterAll } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { getInitialTheme, setTheme, toggleTheme } from '../src/lib/theme';
+
+const ROOT_DIR = process.cwd();
 
 describe('Theme State and Toggle Invariants', () => {
   let mockStorage: Record<string, string> = {};
@@ -85,5 +89,11 @@ describe('Theme State and Toggle Invariants', () => {
     const secondToggle = toggleTheme();
     expect(secondToggle).toBe('dark');
     expect(document.documentElement.classList.contains('dark')).toBe(true);
+  });
+
+  it('defines font-display with Bricolage Grotesque', () => {
+    const css = readFileSync(join(ROOT_DIR, 'src/styles/tokens.css'), 'utf-8');
+    expect(css).toContain('--font-display');
+    expect(css).toContain('Bricolage Grotesque');
   });
 });
