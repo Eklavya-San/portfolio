@@ -111,8 +111,8 @@ export function Nav({ resumeUrl = '/Eklavya_Ghodake_Resume.pdf' }: NavProps) {
                   aria-current={isActive ? 'page' : undefined}
                   className={`px-3 py-1 rounded-full text-xs transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
                     isActive
-                      ? 'bg-white/10 text-white font-medium shadow-xs'
-                      : 'text-[var(--muted)] hover:text-[var(--text)] hover:bg-white/5'
+                      ? 'bg-black/10 dark:bg-white/10 text-[var(--text)] dark:text-white font-medium shadow-xs'
+                      : 'text-[var(--muted)] hover:text-[var(--text)] hover:bg-black/5 dark:hover:bg-white/5'
                   }`}
                 >
                   {link.desktopLabel}
@@ -157,7 +157,7 @@ export function Nav({ resumeUrl = '/Eklavya_Ghodake_Resume.pdf' }: NavProps) {
           {/* Primary CTA */}
           <a
             href="/#contact"
-            className="hidden sm:flex items-center gap-1 px-3.5 py-1 rounded-full text-xs font-semibold bg-[var(--accent)] text-black hover:bg-[var(--accent-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white shadow-xs ml-1"
+            className="hidden sm:flex items-center gap-1 px-3.5 py-1 rounded-full text-xs font-semibold bg-[var(--accent)] text-[var(--on-accent)] hover:bg-[var(--accent-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white shadow-xs ml-1"
           >
             <span>Let's talk</span>
             <ArrowRight className="w-3 h-3" aria-hidden="true" />
@@ -178,7 +178,7 @@ export function Nav({ resumeUrl = '/Eklavya_Ghodake_Resume.pdf' }: NavProps) {
               href={link.href}
               className={`px-2.5 py-1.5 rounded-full text-xs font-medium transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center ${
                 isActive
-                  ? 'bg-white/15 text-white font-semibold'
+                  ? 'bg-black/10 dark:bg-white/15 text-[var(--text)] dark:text-white font-semibold'
                   : 'text-[var(--muted)] hover:text-[var(--text)]'
               }`}
             >

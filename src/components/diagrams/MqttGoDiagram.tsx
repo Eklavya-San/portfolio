@@ -83,11 +83,11 @@ export function MqttGoDiagram() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/5 pb-3">
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-[var(--accent)]" />
-          <h4 className="text-sm font-semibold text-[var(--text)]">
+          <h3 className="text-sm font-semibold text-[var(--text)]">
             High-Concurrency Architecture &amp; Time-Travel Storage
-          </h4>
+          </h3>
         </div>
-        <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-xs font-mono border border-emerald-500/20 bg-emerald-500/10 text-emerald-400">
+        <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-xs font-mono border border-emerald-500/20 bg-emerald-500/10 text-[var(--badge-emerald-text)]">
           <span>Active Memory: &lt; 100 MB</span>
         </div>
       </div>
@@ -276,7 +276,7 @@ export function MqttGoDiagram() {
         <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-3 space-y-1.5">
           <div className="flex items-center justify-between text-xs font-mono">
             <span className="text-[var(--text)] font-semibold">Lightweight Native Runtime</span>
-            <span className="text-emerald-400 font-bold">&lt; 100 MB RAM</span>
+            <span className="text-[var(--badge-emerald-text)] font-bold">&lt; 100 MB RAM</span>
           </div>
           <p className="text-xs text-[var(--muted)] leading-relaxed">
             Compiled Go runtime with embedded React UI and local SQLite ring buffer designed for minimal workstation memory usage.
@@ -286,7 +286,7 @@ export function MqttGoDiagram() {
         <div className="rounded-xl border border-white/5 bg-black/30 p-3 space-y-1.5">
           <div className="flex items-center justify-between text-xs font-mono">
             <span className="text-[var(--text)] font-semibold">Industrial Protocol Support</span>
-            <span className="text-cyan-400 font-mono">MQTT 3.1.1 / 5.0</span>
+            <span className="text-[var(--badge-cyan-text)] font-mono">MQTT 3.1.1 / 5.0</span>
           </div>
           <p className="text-xs text-[var(--muted)] leading-relaxed">
             Concurrent multi-broker streaming over TLS and WebSockets with automatic reconnect backoff jitter for factory networks.
@@ -302,9 +302,9 @@ export function MqttGoDiagram() {
               className="w-2.5 h-2.5 rounded-full"
               style={{ backgroundColor: activeNode.color }}
             />
-            <h5 className="text-sm font-bold text-[var(--text)]">
+            <h4 className="text-sm font-bold text-[var(--text)]">
               {activeNode.title}
-            </h5>
+            </h4>
             <span className="text-xs font-mono text-[var(--muted)]">
               ({activeNode.subtitle})
             </span>

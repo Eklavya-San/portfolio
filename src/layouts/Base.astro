@@ -127,6 +127,12 @@ const jsonLd = schema || defaultSchema;
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body class="bg-[var(--bg)] text-[var(--text)] antialiased min-h-dvh selection:bg-[var(--accent)] selection:text-black">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[var(--accent)] focus:text-black focus:font-mono focus:text-xs focus:rounded-full focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black"
+    >
+      Skip to main content
+    </a>
     <slot />
   </body>
 </html>

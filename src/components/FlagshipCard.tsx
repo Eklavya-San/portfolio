@@ -57,10 +57,10 @@ export function FlagshipCard({ flagship, onOpenOverlay }: FlagshipCardProps) {
         {/* Header Badge & Index */}
         <div className="flex items-center justify-between">
           <span
-            className={`px-3 py-1 rounded-full text-xs font-mono font-medium border ${
+            className={`px-3 py-1 rounded-full text-xs font-mono font-semibold border ${
               isEnterprise
-                ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400'
-                : 'border-cyan-500/30 bg-cyan-500/10 text-cyan-400'
+                ? 'border-emerald-500/30 bg-emerald-500/10 text-[var(--badge-emerald-text)]'
+                : 'border-cyan-500/30 bg-cyan-500/10 text-[var(--badge-cyan-text)]'
             }`}
           >
             {badgeLabel}

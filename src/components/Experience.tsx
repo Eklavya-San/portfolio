@@ -80,7 +80,7 @@ export function Experience() {
               <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 space-y-4 hover:border-[var(--border-focus)] transition-colors duration-200">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="space-y-1">
-                    <h3 className="text-lg font-bold text-[var(--text)] group-hover:text-white transition-colors">
+                    <h3 className="text-lg font-bold text-[var(--text)] group-hover:text-[var(--accent)] transition-colors">
                       {exp.role}
                     </h3>
                     <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[var(--muted)]">
@@ -164,7 +164,7 @@ export function Experience() {
                       <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-[var(--accent-2-muted)] text-[var(--accent-2)] border border-[var(--accent-2)]/30 font-medium">
                         {talk.event}
                       </span>
-                      <h4 className="text-sm font-bold text-[var(--text)] group-hover:text-white transition-colors">
+                      <h4 className="text-sm font-bold text-[var(--text)] group-hover:text-[var(--accent)] transition-colors">
                         {talk.title}
                       </h4>
                     </div>

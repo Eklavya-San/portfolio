@@ -142,9 +142,9 @@ export function MachineWiseDiagram() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/5 pb-3">
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-[var(--accent)]" />
-          <h4 className="text-sm font-semibold text-[var(--text)]">
+          <h3 className="text-sm font-semibold text-[var(--text)]">
             Generic Industrial Telemetry Architecture
-          </h4>
+          </h3>
         </div>
         <div className="text-[11px] font-mono text-[var(--muted)] flex items-center gap-3">
           <span className="inline-flex items-center gap-1.5">
@@ -416,9 +416,9 @@ export function MachineWiseDiagram() {
               className="w-2.5 h-2.5 rounded-full"
               style={{ backgroundColor: activeNode.color }}
             />
-            <h5 className="text-sm font-bold text-[var(--text)]">
+            <h4 className="text-sm font-bold text-[var(--text)]">
               {activeNode.title}
-            </h5>
+            </h4>
             <span className="text-xs font-mono text-[var(--muted)]">
               ({activeNode.subtitle})
             </span>

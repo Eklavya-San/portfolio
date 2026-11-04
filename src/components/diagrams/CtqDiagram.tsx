@@ -94,11 +94,11 @@ export function CtqDiagram() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/5 pb-3">
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-[var(--accent)]" />
-          <h4 className="text-sm font-semibold text-[var(--text)]">
+          <h3 className="text-sm font-semibold text-[var(--text)]">
             Multimodal AI Extraction &amp; ASME Y14.5 Schema Pipeline
-          </h4>
+          </h3>
         </div>
-        <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-xs font-mono border border-emerald-500/20 bg-emerald-500/10 text-emerald-400">
+        <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-xs font-mono border border-emerald-500/20 bg-emerald-500/10 text-[var(--badge-emerald-text)]">
           <span>Standards: ASME Y14.5 / ISO 1101</span>
         </div>
       </div>
@@ -303,9 +303,9 @@ export function CtqDiagram() {
               className="w-2.5 h-2.5 rounded-full"
               style={{ backgroundColor: activeNode.color }}
             />
-            <h5 className="text-sm font-bold text-[var(--text)]">
+            <h4 className="text-sm font-bold text-[var(--text)]">
               {activeNode.title}
-            </h5>
+            </h4>
             <span className="text-xs font-mono text-[var(--muted)]">
               ({activeNode.subtitle})
             </span>

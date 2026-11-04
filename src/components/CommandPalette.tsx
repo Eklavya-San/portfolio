@@ -328,16 +328,16 @@ export function CommandPalette() {
                     onMouseEnter={() => setSelectedIndex(idx)}
                     className={`flex items-center justify-between px-3 py-2.5 rounded-xl cursor-pointer transition-colors ${
                       isSelected
-                        ? 'bg-white/10 text-white'
-                        : 'text-[var(--text)] hover:bg-white/5'
+                        ? 'bg-[var(--accent)] text-black dark:text-black font-medium'
+                        : 'text-[var(--text)] hover:bg-black/5 dark:hover:bg-white/5'
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <div
                         className={`p-1.5 rounded-lg border ${
                           isSelected
-                            ? 'bg-white/10 border-white/20'
-                            : 'bg-black/30 border-[var(--border-subtle)]'
+                            ? 'bg-black/10 dark:bg-black/20 border-black/10 dark:border-black/20'
+                            : 'bg-black/5 dark:bg-black/30 border-[var(--border-subtle)]'
                         }`}
                       >
                         {item.icon}
@@ -352,14 +352,14 @@ export function CommandPalette() {
                           )}
                         </div>
                         {item.description && (
-                          <div className="text-[11px] text-[var(--muted)] truncate">
+                          <div className={`text-[11px] truncate ${isSelected ? 'text-black/75 dark:text-black/75' : 'text-[var(--muted)]'}`}>
                             {item.description}
                           </div>
                         )}
                       </div>
                     </div>
                     {isSelected && (
-                      <kbd className="text-[10px] font-mono text-[var(--muted)] hidden sm:block">
+                      <kbd className="text-[10px] font-mono text-black/70 dark:text-black/70 hidden sm:block">
                         ↵ Enter
                       </kbd>
                     )}
