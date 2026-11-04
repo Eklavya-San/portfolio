@@ -149,9 +149,11 @@ describe('Editorial Band Dividers and Section Headers', () => {
     const profile = readFileSync(join(ROOT_DIR, 'src/components/OperatorProfile.astro'), 'utf-8');
     const ai = readFileSync(join(ROOT_DIR, 'src/components/AppliedAiSection.astro'), 'utf-8');
     const workshop = readFileSync(join(ROOT_DIR, 'src/components/Workshop.astro'), 'utf-8');
+    const contact = readFileSync(join(ROOT_DIR, 'src/components/Contact.astro'), 'utf-8');
     expect(profile).toContain('band-head');
     expect(ai).toContain('band-head');
     expect(workshop).toContain('band-head');
+    expect(contact).toContain('band-head');
   });
 });
 
