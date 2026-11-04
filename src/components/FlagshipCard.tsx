@@ -9,7 +9,7 @@ interface FlagshipCardProps {
 
 export function FlagshipCard({ flagship, onOpenOverlay }: FlagshipCardProps) {
   const isEnterprise = flagship.slug === 'machinewise';
-  const badgeLabel = isEnterprise ? 'Enterprise Case Study' : 'Open Source';
+  const badgeLabel = flagship.badge;
   const shouldReduceMotion = useReducedMotion();
 
   // Technical metadata glyphs & class definitions
@@ -26,6 +26,12 @@ export function FlagshipCard({ flagship, onOpenOverlay }: FlagshipCardProps) {
       : flagship.slug === 'machinewise'
       ? 'PRODUCTION SLA'
       : 'VERIFIED 14 GD&T';
+  const indexNum =
+    flagship.slug === 'mqtt-go'
+      ? '01'
+      : flagship.slug === 'ctq-extraction'
+      ? '02'
+      : '03';
 
   return (
     <motion.div
@@ -36,7 +42,7 @@ export function FlagshipCard({ flagship, onOpenOverlay }: FlagshipCardProps) {
           ? { duration: 0 }
           : { type: 'spring', stiffness: 350, damping: 30 }
       }
-      className="brk group rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-7 flex flex-col justify-between hover:border-[var(--accent)]/50 hover:bg-[var(--surface-hover)] transition-colors duration-300 shadow-xl relative overflow-hidden"
+      className="brk group rounded-[20px] border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-7 flex flex-col justify-between hover:border-[var(--accent)] hover:bg-[var(--surface-hover)] transition-colors duration-300 shadow-xl relative overflow-hidden"
     >
       {/* Background Technical Glyph Watermark */}
       <span
@@ -54,43 +60,70 @@ export function FlagshipCard({ flagship, onOpenOverlay }: FlagshipCardProps) {
       />
 
       <div className="space-y-4 relative z-10">
-        {/* Header Badge & Index */}
+        {/* Top row: index chip and category/badge tag */}
         <div className="flex items-center justify-between">
-          <span
-            className={`px-3 py-1 rounded-full text-xs font-mono font-semibold border ${
-              isEnterprise
-                ? 'border-emerald-500/30 bg-emerald-500/10 text-[var(--badge-emerald-text)]'
-                : 'border-cyan-500/30 bg-cyan-500/10 text-[var(--badge-cyan-text)]'
-            }`}
-          >
-            {badgeLabel}
-          </span>
-          <span className="text-[11px] font-mono text-[var(--muted)] font-medium">
-            // 0{flagship.slug === 'mqtt-go' ? '1' : flagship.slug === 'ctq-extraction' ? '2' : '3'}
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-xs text-[var(--accent)] font-semibold">
+              {indexNum}
+            </span>
+            <span
+              className={`px-2.5 py-0.5 rounded-full text-xs font-mono font-medium border ${
+                isEnterprise
+                  ? 'border-emerald-500/30 bg-emerald-500/10 text-[var(--badge-emerald-text)]'
+                  : 'border-cyan-500/30 bg-cyan-500/10 text-[var(--badge-cyan-text)]'
+              }`}
+            >
+              {badgeLabel}
+            </span>
+          </div>
+          <span className="text-[11px] font-mono text-[var(--muted)]">
+            // {flagship.slug.toUpperCase()}
           </span>
         </div>
 
-        {/* Title & Technical Class */}
-        <div className="space-y-1">
-          <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--text)] group-hover:text-[var(--accent)] transition-colors">
-            {flagship.title}
-          </h3>
-          <div className="text-[11px] font-mono tracking-wider text-[var(--accent-2)] uppercase">
-            {techClass}
+        {/* Storyboard Wireframe / Schematic Preview Frame */}
+        <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-xl border border-[var(--line)] bg-[var(--bg)]/50 p-4 overflow-hidden flex flex-col justify-between group-hover:border-[var(--accent)]/40 transition-colors">
+          <div className="flex items-center justify-between text-[10px] font-mono text-[var(--muted)]">
+            <span className="flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] animate-pulse" />
+              <span>{techStatus}</span>
+            </span>
+            <span className="border border-[var(--line)] px-1.5 py-0.5 rounded text-[9px] uppercase tracking-wider text-[var(--muted)]">
+              FRAME // {indexNum}
+            </span>
+          </div>
+
+          <div className="flex flex-col items-center justify-center my-auto py-2">
+            <span className="text-4xl sm:text-5xl font-mono text-[var(--accent)]/70 group-hover:scale-110 group-hover:text-[var(--accent)] transition-all duration-300">
+              {glyph}
+            </span>
+            <span className="mt-2 text-[10px] font-mono tracking-wider text-[var(--muted)] uppercase text-center">
+              {techClass}
+            </span>
+          </div>
+
+          <div className="flex items-center justify-between text-[9px] font-mono text-[var(--muted)]">
+            <span>ASPECT: 16:9</span>
+            <span>SYS.STATE: OK</span>
           </div>
         </div>
 
-        {/* Tagline */}
-        <p className="text-xs sm:text-sm text-[var(--muted)] leading-relaxed line-clamp-3">
-          {flagship.tagline}
-        </p>
+        {/* Title & Tagline */}
+        <div className="space-y-1.5">
+          <h3 className="font-display font-medium text-xl sm:text-2xl tracking-[-0.03em] text-[var(--text)] group-hover:text-[var(--accent)] transition-colors">
+            {flagship.title}
+          </h3>
+          <p className="text-xs sm:text-sm text-[var(--muted)] leading-relaxed line-clamp-2">
+            {flagship.tagline}
+          </p>
+        </div>
 
         {/* 2 Key Metrics */}
-        <div className="grid grid-cols-2 gap-2.5 pt-2">
+        <div className="grid grid-cols-2 gap-2.5 pt-1">
           {flagship.metrics.slice(0, 2).map((m) => (
             <div
               key={m.label}
-              className="rounded-xl border border-white/5 bg-black/40 p-3 space-y-0.5"
+              className="rounded-xl border border-[var(--line)] bg-[var(--bg)]/40 p-2.5 space-y-0.5"
             >
               <div className="text-base sm:text-lg font-mono font-bold text-[var(--accent)]">
                 {m.value}
@@ -101,22 +134,15 @@ export function FlagshipCard({ flagship, onOpenOverlay }: FlagshipCardProps) {
             </div>
           ))}
         </div>
-
-        {/* Technical Status Tag */}
-        <div className="flex items-center gap-2 pt-1 font-mono text-[10px] text-[var(--muted)]">
-          <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
-          <span>STATUS:</span>
-          <span className="text-[var(--accent)] font-semibold">{techStatus}</span>
-        </div>
       </div>
 
-      <div className="mt-6 space-y-4 pt-4 border-t border-white/5 relative z-10">
+      <div className="mt-6 space-y-4 pt-4 border-t border-[var(--line)] relative z-10">
         {/* Stack Pills */}
         <div className="flex flex-wrap gap-1.5">
           {flagship.stack.slice(0, 4).map((tech) => (
             <span
               key={tech}
-              className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-black/30 border border-white/5 text-[var(--muted)]"
+              className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[var(--bg)]/50 border border-[var(--line)] text-[var(--muted)]"
             >
               {tech}
             </span>
@@ -137,7 +163,7 @@ export function FlagshipCard({ flagship, onOpenOverlay }: FlagshipCardProps) {
               onOpenOverlay?.(flagship.slug, e.currentTarget);
             }
           }}
-          className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-full text-xs font-mono font-semibold border border-white/10 bg-white/5 text-[var(--text)] group-hover:border-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-black transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+          className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-full text-xs font-mono font-semibold border border-[var(--line)] bg-[var(--surface-hover)] text-[var(--text)] group-hover:border-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-white transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
         >
           <span>Read case study</span>
           <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />

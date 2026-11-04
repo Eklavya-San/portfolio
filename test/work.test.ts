@@ -1,6 +1,10 @@
 import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { flagships } from '../src/data/flagships';
 import { getWorkStaticPaths, matchWorkRoute } from '../src/lib/work';
+
+const ROOT_DIR = process.cwd();
 
 describe('Flagship Case Studies and Static Paths', () => {
   it('generates static paths for all 3 flagship projects', () => {
@@ -99,5 +103,16 @@ describe('Flagship Case Studies and Static Paths', () => {
       expect(pageDescription).toBe(project.tagline);
       expect(ogImage).toBe(`/og/${project.slug}.png`);
     }
+  });
+
+  it('flagship cards use font-display and storyboard chip styling', () => {
+    const content = readFileSync(join(ROOT_DIR, 'src/components/FlagshipCard.tsx'), 'utf-8');
+    expect(content).toContain('font-display');
+    expect(content).toContain('aspect-');
+  });
+
+  it('case study view uses font-display for editorial headings', () => {
+    const content = readFileSync(join(ROOT_DIR, 'src/components/CaseStudyView.tsx'), 'utf-8');
+    expect(content).toContain('font-display');
   });
 });
