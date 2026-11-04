@@ -56,7 +56,7 @@ const NODES: DiagramNode[] = [
     y: 80,
     w: 160,
     h: 80,
-    color: '#a78bfa',
+    color: '#f59e0b',
   },
   {
     id: 'local-llm',
@@ -104,7 +104,7 @@ export function DocumentRagDiagram() {
           <defs>
             <linearGradient id="ragLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="#06b6d4" stopOpacity="0.4" />
-              <stop offset="50%" stopColor="#a78bfa" stopOpacity="0.8" />
+              <stop offset="50%" stopColor="#f59e0b" stopOpacity="0.8" />
               <stop offset="100%" stopColor="#10b981" stopOpacity="0.4" />
             </linearGradient>
 
@@ -205,7 +205,7 @@ export function DocumentRagDiagram() {
                   fill="#0b1329"
                   stroke={isSelected ? node.color : 'rgba(255,255,255,0.1)'}
                   strokeWidth={isSelected ? '2' : '1'}
-                  className="transition-all duration-150 hover:stroke-white/40"
+                  className="transition-[stroke,fill] duration-150 hover:stroke-white/40"
                   filter={isSelected ? 'url(#ragGlow)' : undefined}
                 />
 

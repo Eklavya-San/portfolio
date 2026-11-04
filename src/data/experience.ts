@@ -38,7 +38,7 @@ export const experience: ExperienceItem[] = [
       'High-Throughput Event Streaming: Engineered high-concurrency event-driven microservices using Core Java, MQTT, Redis pub/sub, and optimized MongoDB schemas, processing thousands of real-time streaming events per second.',
       'Low-Latency Protocol Services: Developed high-performance device communication services and background daemons in Python and .NET (C#) for sub-second data acquisition, custom protocol normalization, and structured JSON serialization.',
       'Edge Microservices & Event Correlation: Built lightweight edge services using Python and MQTT deployed on Linux edge nodes, correlating distributed hardware events and downtime states in real time with centralized backends.',
-      'REST API & Core Backend Development: Designed and implemented robust RESTful APIs, data validation schemas, and database query layers powering backend operations and telemetry ingestion pipelines.',
+      'REST API & Core Backend Development: Designed and implemented resilient, schema-validated RESTful APIs, data serialization pipelines, and database query layers powering backend operations and telemetry ingestion.',
     ],
     tags: ['Core Java', 'MQTT', 'Redis', 'Python', '.NET (C#)', 'Linux Edge'],
   },

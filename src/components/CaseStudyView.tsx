@@ -40,7 +40,7 @@ export function CaseStudyView({
           </a>
         ) : (
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono border border-white/10 bg-white/5 text-[var(--accent)]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
             <span>CASE STUDY OVERLAY</span>
           </div>
         )}
@@ -116,10 +116,10 @@ export function CaseStudyView({
 
       {/* Section 1: The Problem */}
       <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 space-y-4">
-        <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-[var(--accent)]">
+        <h3 className="flex items-center gap-2 text-base font-semibold text-[var(--accent)]">
           <AlertCircle className="w-4 h-4 text-rose-400" />
           <span>The Problem &amp; Operational Context</span>
-        </div>
+        </h3>
         <p className="text-sm sm:text-base text-[var(--text)] leading-relaxed">
           {flagship.caseStudy.problem}
         </p>
@@ -127,10 +127,10 @@ export function CaseStudyView({
 
       {/* Section 2: Key Architectural Decisions */}
       <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 space-y-4">
-        <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-[var(--accent-2)]">
+        <h3 className="flex items-center gap-2 text-base font-semibold text-[var(--accent-2)]">
           <Cpu className="w-4 h-4 text-[var(--accent-2)]" />
           <span>Key Architectural Decisions</span>
-        </div>
+        </h3>
         <p className="text-sm sm:text-base text-[var(--text)] leading-relaxed">
           {flagship.caseStudy.decision}
         </p>
@@ -139,10 +139,10 @@ export function CaseStudyView({
       {/* Section 3: Animated Architecture Diagram */}
       <section className="space-y-4">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-[var(--text)]">
+          <h3 className="flex items-center gap-2 text-base font-semibold text-[var(--text)]">
             <Layers className="w-4 h-4 text-[var(--accent)]" />
             <span>Interactive Architecture Topology</span>
-          </div>
+          </h3>
           <span className="text-[11px] font-mono text-[var(--muted-dark)] hidden sm:inline">
             Click or focus nodes to inspect details
           </span>
@@ -156,10 +156,10 @@ export function CaseStudyView({
 
       {/* Section 4: Key Architecture & Capabilities */}
       <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 space-y-5">
-        <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-[var(--accent)]">
+        <h3 className="flex items-center gap-2 text-base font-semibold text-[var(--accent)]">
           <CheckCircle2 className="w-4 h-4 text-emerald-400" />
           <span>Key Architecture &amp; Capabilities</span>
-        </div>
+        </h3>
 
         <ul className="space-y-3.5">
           {flagship.caseStudy.results.map((result, idx) => (

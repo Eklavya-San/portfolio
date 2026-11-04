@@ -50,7 +50,7 @@ export function Experience() {
 
         {/* Scroll-Linked Progress Fill Line */}
         <div
-          className="absolute left-2.5 sm:left-3.5 top-3 w-0.5 bg-gradient-to-b from-[var(--accent)] via-[var(--accent-2)] to-[var(--accent)] origin-top transition-all duration-75 ease-out shadow-[0_0_8px_var(--accent)]"
+          className="absolute left-2.5 sm:left-3.5 top-3 w-0.5 bg-gradient-to-b from-[var(--accent)] via-[var(--accent-2)] to-[var(--accent)] origin-top transition-[height] duration-75 ease-out shadow-[0_0_8px_var(--accent)]"
           style={{
             height: `${Math.round(scrollProgress * 100)}%`,
           }}
@@ -61,7 +61,7 @@ export function Experience() {
         <div className="space-y-8">
           <div className="flex items-center gap-2 pt-2">
             <span className="w-2 h-2 rounded-full bg-[var(--accent)]" />
-            <span className="text-xs font-mono uppercase tracking-wider text-[var(--accent)] font-semibold">
+            <span className="text-sm text-[var(--accent)] font-semibold">
               Engineering Leadership &amp; Core Roles
             </span>
           </div>
@@ -73,11 +73,11 @@ export function Experience() {
                 className="absolute -left-[1.375rem] sm:-left-[1.625rem] top-1.5 w-4 h-4 rounded-full border-2 border-[var(--bg)] bg-[var(--surface-hover)] group-hover:scale-125 transition-transform duration-200 flex items-center justify-center shadow-xs"
                 aria-hidden="true"
               >
-                <span className="w-2 h-2 rounded-full bg-[var(--accent)] group-hover:animate-ping" />
+                <span className="w-2 h-2 rounded-full bg-[var(--accent)] group-hover:scale-125 transition-transform duration-200" />
               </div>
 
               {/* Role Card */}
-              <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 space-y-4 hover:border-[var(--border-focus)] transition-all duration-200">
+              <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 space-y-4 hover:border-[var(--border-focus)] transition-colors duration-200">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="space-y-1">
                     <h3 className="text-lg font-bold text-[var(--text)] group-hover:text-white transition-colors">
@@ -135,7 +135,7 @@ export function Experience() {
         <div className="space-y-6 pt-4">
           <div className="flex items-center gap-2 pt-2">
             <span className="w-2 h-2 rounded-full bg-[var(--accent-2)]" />
-            <span className="text-xs font-mono uppercase tracking-wider text-[var(--accent-2)] font-semibold">
+            <span className="text-sm text-[var(--accent-2)] font-semibold">
               Industry Exposure &amp; Technical Presentations
             </span>
           </div>
@@ -149,7 +149,7 @@ export function Experience() {
               return (
                 <div
                   key={idx}
-                  className="brk rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 space-y-3 relative group hover:border-[var(--accent)]/50 transition-all duration-300 overflow-hidden"
+                  className="brk rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 space-y-3 relative group hover:border-[var(--accent)]/50 transition-colors duration-300 overflow-hidden"
                 >
                   {/* Rotating Technical Stamp */}
                   <div
@@ -199,7 +199,7 @@ export function Experience() {
         <div className="space-y-4 pt-4">
           <div className="flex items-center gap-2 pt-2">
             <span className="w-2 h-2 rounded-full bg-white/40" />
-            <span className="text-xs font-mono uppercase tracking-wider text-[var(--muted)] font-semibold">
+            <span className="text-sm text-[var(--muted)] font-semibold">
               Education &amp; Domain Foundation
             </span>
           </div>

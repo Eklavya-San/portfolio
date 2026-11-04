@@ -56,7 +56,7 @@ const NODES: DiagramNode[] = [
     y: 80,
     w: 185,
     h: 80,
-    color: '#a78bfa',
+    color: '#f59e0b',
   },
   {
     id: 'validated-json',
@@ -93,8 +93,8 @@ export function CtqDiagram() {
     <div className="w-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6 space-y-4 shadow-xl">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/5 pb-3">
         <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse" />
-          <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-[var(--text)]">
+          <span className="w-2 h-2 rounded-full bg-[var(--accent)]" />
+          <h4 className="text-sm font-semibold text-[var(--text)]">
             Multimodal AI Extraction &amp; ASME Y14.5 Schema Pipeline
           </h4>
         </div>
@@ -213,16 +213,15 @@ export function CtqDiagram() {
                   stroke={isActive ? node.color : 'rgba(255,255,255,0.1)'}
                   strokeWidth={isActive ? '2' : '1'}
                   filter={isActive ? 'url(#ctqGlow)' : undefined}
-                  className="transition-all duration-200"
+                  className="transition-[stroke,fill] duration-200"
                 />
 
                 {/* Node Status Dot */}
                 <circle
                   cx={node.x + 14}
                   cy={node.y + 18}
-                  r="4"
+                  r={isActive ? '5' : '4'}
                   fill={node.color}
-                  className={isActive ? 'animate-pulse' : ''}
                 />
 
                 {/* Node Title */}

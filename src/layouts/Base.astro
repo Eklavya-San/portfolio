@@ -126,7 +126,7 @@ const jsonLd = schema || defaultSchema;
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
-  <body class="bg-[var(--bg)] text-[var(--text)] antialiased min-h-screen selection:bg-[var(--accent)] selection:text-black">
+  <body class="bg-[var(--bg)] text-[var(--text)] antialiased min-h-dvh selection:bg-[var(--accent)] selection:text-black">
     <slot />
   </body>
 </html>

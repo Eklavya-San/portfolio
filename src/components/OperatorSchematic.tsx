@@ -1,6 +1,6 @@
 export function OperatorSchematic() {
   return (
-    <div className="brk rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5 shadow-2xl relative overflow-hidden transition-all duration-300 hover:border-[var(--accent)]/50">
+    <div className="brk rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5 shadow-2xl relative overflow-hidden transition-colors duration-300 hover:border-[var(--accent)]/50">
       {/* Background blueprint grid watermark */}
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.035] dark:opacity-[0.05]"

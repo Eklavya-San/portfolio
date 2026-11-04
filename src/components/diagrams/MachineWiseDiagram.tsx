@@ -71,7 +71,7 @@ const NODES: DiagramNode[] = [
     y: 35,
     w: 155,
     h: 65,
-    color: '#a78bfa',
+    color: '#38bdf8',
     isBranch: true,
   },
   {
@@ -141,8 +141,8 @@ export function MachineWiseDiagram() {
     <div className="w-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6 space-y-4 shadow-xl">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/5 pb-3">
         <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse" />
-          <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-[var(--text)]">
+          <span className="w-2 h-2 rounded-full bg-[var(--accent)]" />
+          <h4 className="text-sm font-semibold text-[var(--text)]">
             Generic Industrial Telemetry Architecture
           </h4>
         </div>
@@ -151,7 +151,7 @@ export function MachineWiseDiagram() {
             <span className="w-2 h-0.5 bg-[var(--accent)]" /> Core Pipeline
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2 h-0.5 bg-[#a78bfa]" /> ERP Webhook
+            <span className="w-2 h-0.5 bg-[#38bdf8]" /> ERP Webhook
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="w-2 h-0.5 bg-[#f59e0b]" /> Archive / DR
@@ -290,7 +290,7 @@ export function MachineWiseDiagram() {
               y1="170"
               x2="442"
               y2="100"
-              stroke="#a78bfa"
+              stroke="#38bdf8"
               strokeDasharray="4 6"
               className="mw-erp-flow"
             />
@@ -348,16 +348,15 @@ export function MachineWiseDiagram() {
                   stroke={isActive ? node.color : 'rgba(255,255,255,0.1)'}
                   strokeWidth={isActive ? '2' : '1'}
                   filter={isActive ? 'url(#glow)' : undefined}
-                  className="transition-all duration-200"
+                  className="transition-[stroke,fill] duration-200"
                 />
 
                 {/* Node Status Dot */}
                 <circle
                   cx={node.x + 14}
                   cy={node.y + 16}
-                  r="4"
+                  r={isActive ? '5' : '4'}
                   fill={node.color}
-                  className={isActive ? 'animate-pulse' : ''}
                 />
 
                 {/* Node Title */}

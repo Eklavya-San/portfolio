@@ -64,7 +64,7 @@ export function ContactTerminal({
         </div>
 
         <div className="flex items-center gap-2 text-[11px] text-emerald-400">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
           <span className="hidden sm:inline">TCP THREE-WAY READY</span>
           <span className="sm:hidden">READY</span>
         </div>
@@ -135,7 +135,7 @@ export function ContactTerminal({
             className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20 transition-colors"
           >
             {copiedKey === 'email' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
-            <span>{copiedKey === 'email' ? 'EMAIL COPIED ✓' : 'COPY EMAIL'}</span>
+            <span>{copiedKey === 'email' ? 'EMAIL COPIED' : 'COPY EMAIL'}</span>
           </button>
 
           <button
@@ -144,7 +144,7 @@ export function ContactTerminal({
             className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-white/15 bg-white/5 text-slate-300 hover:bg-white/10 transition-colors"
           >
             {copiedKey === 'phone' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
-            <span>{copiedKey === 'phone' ? 'PHONE COPIED ✓' : 'COPY PHONE'}</span>
+            <span>{copiedKey === 'phone' ? 'PHONE COPIED' : 'COPY PHONE'}</span>
           </button>
 
           <a

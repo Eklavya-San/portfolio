@@ -22,7 +22,7 @@ import { skills } from '../data/skills';
   <Nav client:load />
   <CommandPalette client:idle />
 
-  <main class="min-h-screen max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 md:pt-28 pb-24 flex flex-col gap-12 sm:gap-16">
+  <main class="min-h-dvh max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 md:pt-28 pb-24 flex flex-col gap-12 sm:gap-16">
     {/* Hero Section with Editorial Headline & System Map / Telemetry */}
     <Hero />
 
@@ -108,7 +108,7 @@ import { skills } from '../data/skills';
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {skills.map((group) => (
           <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-3">
-            <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-[var(--accent)]">
+            <h3 class="text-sm font-semibold text-[var(--accent)]">
               {group.title}
             </h3>
             <div class="flex flex-wrap gap-1.5">

@@ -80,7 +80,7 @@ const articleSchema = {
 >
   <Nav client:load />
 
-  <main class="min-h-screen pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+  <main class="min-h-dvh pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
     <!-- Breadcrumb / Back button -->
     <div class="mb-8">
       <a
@@ -148,7 +148,7 @@ const articleSchema = {
         {prevPost ? (
           <a
             href={`/blog/${prevPost.id}/`}
-            class="group flex flex-col p-4 rounded-lg bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-accent)] transition-all"
+            class="group flex flex-col p-4 rounded-lg bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-accent)] transition-colors duration-200"
             rel="prev"
           >
             <div class="flex items-center gap-1.5 text-xs font-mono text-[var(--color-text-muted)] group-hover:text-[var(--color-accent)] transition-colors mb-2">
@@ -166,7 +166,7 @@ const articleSchema = {
         {nextPost && (
           <a
             href={`/blog/${nextPost.id}/`}
-            class="group flex flex-col items-start sm:items-end text-left sm:text-right p-4 rounded-lg bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-accent)] transition-all"
+            class="group flex flex-col items-start sm:items-end text-left sm:text-right p-4 rounded-lg bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-accent)] transition-colors duration-200"
             rel="next"
           >
             <div class="flex items-center gap-1.5 text-xs font-mono text-[var(--color-text-muted)] group-hover:text-[var(--color-accent)] transition-colors mb-2">

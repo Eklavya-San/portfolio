@@ -133,7 +133,7 @@ export function TelemetryHero() {
     }
     return {
       label: 'STREAMING (MQTT)',
-      dotClass: 'bg-[var(--accent)] animate-pulse shadow-[0_0_8px_var(--accent)]',
+      dotClass: 'bg-[var(--accent)]',
       badgeClass: 'text-[var(--accent)] border-[var(--accent)]/30 bg-[var(--accent-muted)]',
     };
   }, [reducedMotion, isVisible]);
@@ -141,7 +141,7 @@ export function TelemetryHero() {
   return (
     <div
       ref={containerRef}
-      className="w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-2xl relative overflow-hidden font-sans group hover:border-[var(--border-focus)] transition-all duration-300"
+      className="w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-2xl relative overflow-hidden font-sans group hover:border-[var(--border-focus)] transition-colors duration-300"
       aria-label="Real-time Event Streaming Simulation Widget"
     >
       {/* Background industrial grid overlay */}
@@ -178,7 +178,7 @@ export function TelemetryHero() {
       {/* Primary Telemetry: Spindle Load */}
       <div className="space-y-2 relative z-10">
         <div className="flex items-baseline justify-between">
-          <span className="text-xs font-mono text-[var(--muted)] uppercase tracking-wider">
+          <span className="text-xs font-mono text-[var(--muted)]">
             Spindle Load
           </span>
           <div className="flex items-center gap-2 font-mono text-[11px] text-[var(--muted-dark)]">
@@ -247,9 +247,10 @@ export function TelemetryHero() {
                   cx={lastX}
                   cy={lastY}
                   r="5"
-                  fill="var(--accent)"
-                  opacity="0.4"
-                  className="animate-ping"
+                  fill="none"
+                  stroke="var(--accent)"
+                  strokeWidth="1"
+                  opacity="0.6"
                 />
                 <circle
                   cx={lastX}

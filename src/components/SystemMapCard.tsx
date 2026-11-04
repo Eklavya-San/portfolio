@@ -28,7 +28,7 @@ export function SystemMapCard() {
           <button
             type="button"
             onClick={() => setView('map')}
-            className={`px-3 py-1 rounded-full transition-all ${
+            className={`px-3 py-1 rounded-full transition-colors duration-150 ${
               view === 'map'
                 ? 'bg-[#14221f] text-[#c8f169] font-bold shadow-xs'
                 : 'text-[var(--muted)] hover:text-[var(--text)]'
@@ -39,13 +39,13 @@ export function SystemMapCard() {
           <button
             type="button"
             onClick={() => setView('telemetry')}
-            className={`px-3 py-1 rounded-full transition-all flex items-center gap-1.5 ${
+            className={`px-3 py-1 rounded-full transition-colors duration-150 flex items-center gap-1.5 ${
               view === 'telemetry'
                 ? 'bg-[#14221f] text-[#c8f169] font-bold shadow-xs'
                 : 'text-[var(--muted)] hover:text-[var(--text)]'
             }`}
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#c8f169] animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#c8f169]" />
             <span>Telemetry Bus</span>
           </button>
         </div>
@@ -70,7 +70,7 @@ export function SystemMapCard() {
             <div className="flex items-center justify-between border-b border-white/10 pb-4 font-mono text-[11px]">
               <span className="text-[#9aac9e] uppercase tracking-wider">System map / 001</span>
               <span className="inline-flex items-center gap-2 text-[#c8f169] font-bold">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#c8f169] animate-pulse shadow-[0_0_8px_#c8f169]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#c8f169]" />
                 <span>Connected thinking</span>
               </span>
             </div>

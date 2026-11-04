@@ -36,7 +36,7 @@ export function FlagshipCard({ flagship, onOpenOverlay }: FlagshipCardProps) {
           ? { duration: 0 }
           : { type: 'spring', stiffness: 350, damping: 30 }
       }
-      className="brk group rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-7 flex flex-col justify-between hover:border-[var(--accent)]/50 hover:bg-[var(--surface-hover)] transition-all duration-300 shadow-xl relative overflow-hidden"
+      className="brk group rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-7 flex flex-col justify-between hover:border-[var(--accent)]/50 hover:bg-[var(--surface-hover)] transition-colors duration-300 shadow-xl relative overflow-hidden"
     >
       {/* Background Technical Glyph Watermark */}
       <span
@@ -104,7 +104,7 @@ export function FlagshipCard({ flagship, onOpenOverlay }: FlagshipCardProps) {
 
         {/* Technical Status Tag */}
         <div className="flex items-center gap-2 pt-1 font-mono text-[10px] text-[var(--muted)]">
-          <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] animate-pulse" />
+          <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
           <span>STATUS:</span>
           <span className="text-[var(--accent)] font-semibold">{techStatus}</span>
         </div>
@@ -137,7 +137,7 @@ export function FlagshipCard({ flagship, onOpenOverlay }: FlagshipCardProps) {
               onOpenOverlay?.(flagship.slug, e.currentTarget);
             }
           }}
-          className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-full text-xs font-mono font-semibold border border-white/10 bg-white/5 text-[var(--text)] group-hover:border-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-black transition-all duration-200 focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+          className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-full text-xs font-mono font-semibold border border-white/10 bg-white/5 text-[var(--text)] group-hover:border-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-black transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
         >
           <span>Read case study</span>
           <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
