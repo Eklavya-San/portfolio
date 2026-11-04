@@ -3,64 +3,67 @@
 
 :root,
 html.dark {
-  /* Brand colors (Deep Pine & Chartreuse Lime) */
-  --bg: #0e1816;
-  --surface: #14221f;
-  --surface-hover: #1c302b;
-  --border: rgba(200, 241, 105, 0.15);
-  --border-subtle: rgba(200, 241, 105, 0.08);
-  --border-focus: rgba(200, 241, 105, 0.35);
-  --surface-elevated: #1a2c27;
-  --text: #edf4ec;
-  --muted: #a4b7a8;
-  --muted-dark: #9bb0a0;
+  --bg: #0e1217;
+  --surface: #141a22;
+  --surface-hover: #1c2430;
+  --surface-elevated: #1f2837;
+  --border: rgba(255, 255, 255, 0.1);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-focus: #5b68ff;
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.2);
+  --text: #f3f5f8;
+  --muted: #9aa5b6;
+  --muted-dark: #6e798a;
+  --faint: #525c6c;
 
-  /* Accents (Editorial Electric Lime + Forest Green) */
-  --accent: #c8f169;
-  --on-accent: #000000;
-  --accent-hover: #d8f88f;
-  --accent-muted: rgba(200, 241, 105, 0.14);
-  --accent-highlight: #c8f169;
-  --accent-2: #75c862;
-  --accent-2-hover: #8fe07b;
-  --accent-2-muted: rgba(117, 200, 98, 0.15);
+  /* Accent: Electric Cobalt / Ultraviolet */
+  --accent: #5b68ff;
+  --on-accent: #ffffff;
+  --accent-hover: #7581ff;
+  --accent-muted: rgba(91, 104, 255, 0.16);
+  --accent-highlight: #5b68ff;
+  --accent-2: #22d3ee;
+  --accent-2-hover: #38bdf8;
+  --accent-2-muted: rgba(34, 211, 238, 0.14);
 
   --badge-emerald-text: #34d399;
   --badge-cyan-text: #22d3ee;
 
   --card-shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.6);
-  --glow-color: rgba(200, 241, 105, 0.12);
   color-scheme: dark;
 }
 
 html.light {
-  /* Brand colors (Warm Paper & Deep Pine) */
-  --bg: #f3f5f1;
-  --surface: #ffffff;
-  --surface-hover: #e9eee8;
-  --border: #d9e0d9;
-  --border-subtle: rgba(217, 224, 217, 0.85);
-  --border-focus: #98ad95;
-  --surface-elevated: #e6ece4;
-  --text: #14201d;
-  --muted: #44534c;
-  --muted-dark: #52625a;
+  /* Storyboard Warm Paper & Ink Palette */
+  --bg: #f2efe9;
+  --surface: #f8f6f1;
+  --surface-hover: #eae6dd;
+  --surface-elevated: #e2ddd3;
+  --border: #ddd8ce;
+  --border-subtle: rgba(221, 216, 206, 0.7);
+  --border-focus: #2f3bff;
+  --line: #ddd8ce;
+  --line-strong: #c9c3b7;
+  --text: #141311;
+  --muted: #6a665e;
+  --muted-dark: #8c877e;
+  --faint: #9c978d;
 
-  /* High-Contrast Accents (Deep Pine + Electric Lime Highlights) */
-  --accent: #31541d;
+  /* Accent: Cobalt Blue */
+  --accent: #2f3bff;
   --on-accent: #ffffff;
-  --accent-hover: #223c13;
-  --accent-muted: rgba(49, 84, 29, 0.1);
-  --accent-highlight: #c8f169;
-  --accent-2: #426b31;
-  --accent-2-hover: #31541d;
-  --accent-2-muted: rgba(66, 107, 49, 0.12);
+  --accent-hover: #1f2bcc;
+  --accent-muted: rgba(47, 59, 255, 0.08);
+  --accent-highlight: #2f3bff;
+  --accent-2: #0284c7;
+  --accent-2-hover: #0369a1;
+  --accent-2-muted: rgba(2, 132, 199, 0.1);
 
   --badge-emerald-text: #065f46;
   --badge-cyan-text: #155e75;
 
-  --card-shadow: 0 4px 20px -2px rgba(20, 34, 31, 0.06), 0 1px 3px 0 rgba(20, 34, 31, 0.04);
-  --glow-color: rgba(200, 241, 105, 0.18);
+  --card-shadow: 0 4px 20px -2px rgba(20, 19, 17, 0.05);
   color-scheme: light;
 }
 
@@ -99,19 +102,26 @@ html.light {
 
   /* Aliases */
   --color-text-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-faint: var(--faint);
 }
 
 @theme {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-hover: var(--surface-hover);
+  --color-surface-elevated: var(--surface-elevated);
   --color-border: var(--border);
   --color-border-subtle: var(--border-subtle);
   --color-border-focus: var(--border-focus);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-text: var(--text);
   --color-text-muted: var(--muted);
   --color-muted: var(--muted);
   --color-muted-dark: var(--muted-dark);
+  --color-faint: var(--faint);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-muted: var(--accent-muted);

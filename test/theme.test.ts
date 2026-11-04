@@ -96,4 +96,26 @@ describe('Theme State and Toggle Invariants', () => {
     expect(css).toContain('--font-display');
     expect(css).toContain('Bricolage Grotesque');
   });
+
+  it('maps light mode palette to warm paper tokens', () => {
+    const css = readFileSync(join(ROOT_DIR, 'src/styles/tokens.css'), 'utf-8');
+    expect(css).toContain('--bg: #f2efe9');
+    expect(css).toContain('--surface: #f8f6f1');
+    expect(css).toContain('--accent: #2f3bff');
+    expect(css).toContain('--line: #ddd8ce');
+  });
+
+  it('maps dark mode palette to deep midnight ink tokens', () => {
+    const css = readFileSync(join(ROOT_DIR, 'src/styles/tokens.css'), 'utf-8');
+    expect(css).toContain('--bg: #0e1217');
+    expect(css).toContain('--surface: #141a22');
+    expect(css).toContain('--accent: #5b68ff');
+    expect(css).toContain('--line: rgba(255, 255, 255, 0.12)');
+  });
+
+  it('registers line and line-strong under @theme', () => {
+    const css = readFileSync(join(ROOT_DIR, 'src/styles/tokens.css'), 'utf-8');
+    expect(css).toContain('--color-line: var(--line)');
+    expect(css).toContain('--color-line-strong: var(--line-strong)');
+  });
 });
