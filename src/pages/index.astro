@@ -33,20 +33,11 @@ import { skills } from '../data/skills';
     <ProofStrip />
 
     {/* Section 1: Selected Work & Case Studies */}
-    <section id="work" class="scroll-mt-24 pt-10 border-t border-[var(--border-subtle)] space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono border border-[var(--border)] bg-[var(--surface)] text-[var(--accent-2)] mb-3">
-            <span>// 01</span>
-            <span>SELECTED WORK</span>
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)]">
-            Open-Source Tools &amp; Case Studies
-          </h2>
-          <p class="text-sm text-[var(--muted)] mt-1.5 max-w-xl">
-            High-throughput industrial telemetry, lightweight network debugging platforms, and vision-based drawing extraction.
-          </p>
-        </div>
+    <section id="work" class="scroll-mt-24 space-y-6">
+      <div class="band-head">
+        <h2>01 // Selected Work</h2>
+        <span>Open-Source &amp; Distributed Systems</span>
+        <div class="rule"></div>
       </div>
 
       <FlagshipSection flagships={flagships} client:load />
@@ -67,18 +58,11 @@ import { skills } from '../data/skills';
     <OperatorProfile />
 
     {/* Section 3: Professional Experience & Leadership */}
-    <section id="experience" class="scroll-mt-24 pt-10 border-t border-[var(--border-subtle)] space-y-6">
-      <div>
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono border border-[var(--border)] bg-[var(--surface)] text-[var(--accent)] mb-3">
-          <span>// 03</span>
-          <span>PROFESSIONAL EXPERIENCE</span>
-        </div>
-        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)]">
-          Engineering Leadership &amp; Track Record
-        </h2>
-        <p class="text-sm text-[var(--muted)] mt-1.5 max-w-xl">
-          Leading industrial software architecture, event-driven streaming pipelines, and mission-critical production systems.
-        </p>
+    <section id="experience" class="scroll-mt-24 space-y-6">
+      <div class="band-head">
+        <h2>03 // Professional Experience</h2>
+        <span>Leadership &amp; R&amp;D</span>
+        <div class="rule"></div>
       </div>
 
       <Experience client:visible />
@@ -91,18 +75,11 @@ import { skills } from '../data/skills';
     <Workshop />
 
     {/* Section 6: Technical Skills & Protocols */}
-    <section id="skills" class="scroll-mt-24 pt-10 border-t border-[var(--border-subtle)] space-y-6">
-      <div>
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] mb-3">
-          <span>// 06</span>
-          <span>TECHNICAL ARSENAL</span>
-        </div>
-        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)]">
-          Systems &amp; Stack
-        </h2>
-        <p class="text-sm text-[var(--muted)] mt-1.5 max-w-xl">
-          Core competencies across languages, real-time telemetry protocols, and automated drawing extraction.
-        </p>
+    <section id="skills" class="scroll-mt-24 space-y-6">
+      <div class="band-head">
+        <h2>06 // Technical Arsenal</h2>
+        <span>Stack &amp; Protocols</span>
+        <div class="rule"></div>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

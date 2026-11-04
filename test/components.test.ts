@@ -139,3 +139,19 @@ describe('Hero and Masthead Typography', () => {
   });
 });
 
+describe('Editorial Band Dividers and Section Headers', () => {
+  it('sections render editorial band-head rule pattern', () => {
+    const index = readFileSync(join(ROOT_DIR, 'src/pages/index.astro'), 'utf-8');
+    expect(index).toContain('band-head');
+  });
+
+  it('subsections render editorial band-head rule pattern', () => {
+    const profile = readFileSync(join(ROOT_DIR, 'src/components/OperatorProfile.astro'), 'utf-8');
+    const ai = readFileSync(join(ROOT_DIR, 'src/components/AppliedAiSection.astro'), 'utf-8');
+    const workshop = readFileSync(join(ROOT_DIR, 'src/components/Workshop.astro'), 'utf-8');
+    expect(profile).toContain('band-head');
+    expect(ai).toContain('band-head');
+    expect(workshop).toContain('band-head');
+  });
+});
+
