@@ -152,34 +152,56 @@ test.describe('Claudya Portfolio E2E & Accessibility Suite', () => {
   });
 
   /* ==========================================================================
-     Test G: Axe accessibility audit
+     Test G: Axe accessibility audit (Dual-mode: Dark & Light)
      ========================================================================== */
-  test('G: Axe accessibility audit: 0 critical or serious violations on / and /work/mqtt-go', async ({
+  test('G: Axe accessibility audit: 0 critical or serious violations on /, /work/mqtt-go, /blog, and post (both dark & light)', async ({
     page,
+    browser,
   }) => {
-    // 1. Audit Homepage
-    await page.goto('/');
-    await page.waitForLoadState('networkidle');
-    const homeScan = await new AxeBuilder({ page }).analyze();
-    const homeViolations = homeScan.violations.filter(
-      (v) => v.impact === 'critical' || v.impact === 'serious'
-    );
-    expect(
-      homeViolations,
-      `Homepage accessibility violations: ${JSON.stringify(homeViolations, null, 2)}`
-    ).toEqual([]);
+    const routes = [
+      '/',
+      '/work/mqtt-go',
+      '/blog',
+      '/blog/architecting-high-throughput-mqtt-broker-go/',
+    ];
 
-    // 2. Audit Work Case Study
-    await page.goto('/work/mqtt-go');
-    await page.waitForLoadState('networkidle');
-    const workScan = await new AxeBuilder({ page }).analyze();
-    const workViolations = workScan.violations.filter(
-      (v) => v.impact === 'critical' || v.impact === 'serious'
-    );
-    expect(
-      workViolations,
-      `Work case study accessibility violations: ${JSON.stringify(workViolations, null, 2)}`
-    ).toEqual([]);
+    // 1. Audit in Dark Mode (default)
+    for (const route of routes) {
+      await page.goto(route);
+      await page.waitForLoadState('networkidle');
+      const darkScan = await new AxeBuilder({ page }).analyze();
+      const darkViolations = darkScan.violations.filter(
+        (v) => v.impact === 'critical' || v.impact === 'serious'
+      );
+      expect(
+        darkViolations,
+        `Dark mode accessibility violations on ${route}: ${JSON.stringify(darkViolations, null, 2)}`
+      ).toEqual([]);
+    }
+
+    // 2. Audit in Light Mode (Warm Paper & Ink) with native light initialization
+    const lightContext = await browser.newContext();
+    await lightContext.addInitScript(() => {
+      localStorage.setItem('theme', 'light');
+      document.documentElement.classList.remove('dark');
+      document.documentElement.classList.add('light');
+    });
+    const lightPage = await lightContext.newPage();
+
+    for (const route of routes) {
+      await lightPage.goto(route);
+      await lightPage.waitForLoadState('networkidle');
+      const lightScan = await new AxeBuilder({ page: lightPage }).analyze();
+      const lightViolations = lightScan.violations.filter(
+        (v) => v.impact === 'critical' || v.impact === 'serious'
+      );
+      expect(
+        lightViolations,
+        `Light mode accessibility violations on ${route}: ${JSON.stringify(lightViolations, null, 2)}`
+      ).toEqual([]);
+    }
+
+    await lightContext.close();
   });
 
   /* ==========================================================================

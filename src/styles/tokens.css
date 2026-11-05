@@ -9,20 +9,20 @@ html.dark {
   --surface-elevated: #1f2837;
   --border: rgba(255, 255, 255, 0.1);
   --border-subtle: rgba(255, 255, 255, 0.06);
-  --border-focus: #5b68ff;
+  --border-focus: #7885ff;
   --line: rgba(255, 255, 255, 0.12);
   --line-strong: rgba(255, 255, 255, 0.2);
   --text: #f3f5f8;
   --muted: #9aa5b6;
-  --muted-dark: #6e798a;
-  --faint: #525c6c;
+  --muted-dark: #94a3b8;
+  --faint: #6e798a;
 
   /* Accent: Electric Cobalt / Ultraviolet */
-  --accent: #5b68ff;
-  --on-accent: #ffffff;
-  --accent-hover: #7581ff;
-  --accent-muted: rgba(91, 104, 255, 0.16);
-  --accent-highlight: #5b68ff;
+  --accent: #808cff;
+  --on-accent: #000000;
+  --accent-hover: #96a1ff;
+  --accent-muted: rgba(128, 140, 255, 0.12);
+  --accent-highlight: #808cff;
   --accent-2: #22d3ee;
   --accent-2-hover: #38bdf8;
   --accent-2-muted: rgba(34, 211, 238, 0.14);
@@ -47,8 +47,8 @@ html.light {
   --line-strong: #c9c3b7;
   --text: #141311;
   --muted: #6a665e;
-  --muted-dark: #8c877e;
-  --faint: #9c978d;
+  --muted-dark: #545048;
+  --faint: #6a665e;
 
   /* Accent: Cobalt Blue */
   --accent: #2f3bff;
@@ -56,9 +56,9 @@ html.light {
   --accent-hover: #1f2bcc;
   --accent-muted: rgba(47, 59, 255, 0.08);
   --accent-highlight: #2f3bff;
-  --accent-2: #0284c7;
-  --accent-2-hover: #0369a1;
-  --accent-2-muted: rgba(2, 132, 199, 0.1);
+  --accent-2: #075985;
+  --accent-2-hover: #0c4a6e;
+  --accent-2-muted: rgba(7, 89, 133, 0.08);
 
   --badge-emerald-text: #065f46;
   --badge-cyan-text: #155e75;

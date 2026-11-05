@@ -110,7 +110,7 @@ describe('Theme State and Toggle Invariants', () => {
     const css = readFileSync(join(ROOT_DIR, 'src/styles/tokens.css'), 'utf-8');
     expect(css).toContain('--bg: #0e1217');
     expect(css).toContain('--surface: #141a22');
-    expect(css).toContain('--accent: #5b68ff');
+    expect(css).toContain('--accent: #808cff');
     expect(css).toContain('--line: rgba(255, 255, 255, 0.12)');
   });
 
