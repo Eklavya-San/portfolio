@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, beforeAll, afterAll } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { getInitialTheme, setTheme, toggleTheme } from '../src/lib/theme';
+import { motionTokens } from '../src/lib/motion';
 
 const ROOT_DIR = process.cwd();
 
@@ -117,5 +118,12 @@ describe('Theme State and Toggle Invariants', () => {
     const css = readFileSync(join(ROOT_DIR, 'src/styles/tokens.css'), 'utf-8');
     expect(css).toContain('--color-line: var(--line)');
     expect(css).toContain('--color-line-strong: var(--line-strong)');
+  });
+
+  it('exports storyboard motion curves and duration tokens', () => {
+    expect(motionTokens.ease.out).toEqual([0.22, 1, 0.36, 1]);
+    expect(motionTokens.ease.inOut).toEqual([0.76, 0, 0.24, 1]);
+    expect(motionTokens.ease.quick).toEqual([0.33, 1, 0.68, 1]);
+    expect(motionTokens.duration.fast).toBe(0.35);
   });
 });

@@ -4,6 +4,7 @@ import { motion, AnimatePresence, useReducedMotion, LayoutGroup } from 'motion/r
 import type { Flagship } from '../types/portfolio';
 import { FlagshipCard } from './FlagshipCard';
 import { CaseStudyView } from './CaseStudyView';
+import { motionTokens } from '../lib/motion';
 
 interface FlagshipSectionProps {
   flagships: Flagship[];
@@ -147,7 +148,10 @@ export function FlagshipSection({ flagships }: FlagshipSectionProps) {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: shouldReduceMotion ? 0 : 0.25 }}
+                    transition={{
+                      duration: shouldReduceMotion ? 0 : motionTokens.duration.fast,
+                      ease: motionTokens.ease.out,
+                    }}
                     className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md"
                   />
                 </Dialog.Overlay>
@@ -178,7 +182,7 @@ export function FlagshipSection({ flagships }: FlagshipSectionProps) {
                     transition={
                       shouldReduceMotion
                         ? { duration: 0 }
-                        : { type: 'spring', stiffness: 350, damping: 30 }
+                        : { type: 'spring', ...motionTokens.spring.follow }
                     }
                     className="w-full max-w-4xl my-auto rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 md:p-10 shadow-2xl relative focus:outline-none"
                   >

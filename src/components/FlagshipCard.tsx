@@ -1,6 +1,7 @@
 import type { Flagship } from '../types/portfolio';
 import { ArrowRight } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
+import { motionTokens } from '../lib/motion';
 
 interface FlagshipCardProps {
   flagship: Flagship;
@@ -40,7 +41,7 @@ export function FlagshipCard({ flagship, onOpenOverlay }: FlagshipCardProps) {
       transition={
         shouldReduceMotion
           ? { duration: 0 }
-          : { type: 'spring', stiffness: 350, damping: 30 }
+          : { type: 'spring', ...motionTokens.spring.follow }
       }
       className="brk group rounded-[20px] border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-7 flex flex-col justify-between hover:border-[var(--accent)] hover:bg-[var(--surface-hover)] transition-colors duration-300 shadow-xl relative overflow-hidden"
     >
