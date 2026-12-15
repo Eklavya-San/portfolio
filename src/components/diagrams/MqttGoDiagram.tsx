@@ -1,20 +1,41 @@
 import { useState, useEffect } from 'react';
 import { Gauge, Cpu, HardDrive } from 'lucide-react';
 import { useReducedMotion } from 'motion/react';
+import {
+  isMqttWasmReady,
+  loadMqttWasm,
+  runMqttBench,
+  type MqttBenchResult,
+} from '../../lib/mqttWasm';
 
 const BUFFER_SLOTS = 16;
 
 export function MqttGoDiagram() {
   const [rateK, setRateK] = useState<number>(10); // 1k to 25k msg/s
   const [headSlot, setHeadSlot] = useState<number>(0);
+  const [wasmStatus, setWasmStatus] = useState<'loading' | 'live' | 'fallback'>(() =>
+    isMqttWasmReady() ? 'live' : 'loading'
+  );
+  const [bench, setBench] = useState<MqttBenchResult>(() => runMqttBench(10));
   const shouldReduceMotion = useReducedMotion();
 
-  // Simulated deterministic metrics based on msg/sec load (1k -> 25k)
-  const goRamMb = Math.round(36 + rateK * 1.92); // 38 MB @ 1k -> 84 MB @ 25k (< 100 MB)
-  const electronRamMb = Math.round(320 + rateK * 23.2); // 343 MB @ 1k -> 900 MB @ 25k
-  const goLatencyMs = (0.35 + rateK * 0.058).toFixed(2); // 0.41 ms -> 1.80 ms
-  const electronLatencyMs = Math.round(12 + rateK * 5.4); // 17 ms -> 147 ms
-  const bufferFillPct = Math.min(92, Math.round(18 + rateK * 2.8));
+  useEffect(() => {
+    let active = true;
+    loadMqttWasm().then((ready) => {
+      if (!active) return;
+      setWasmStatus(ready ? 'live' : 'fallback');
+      setBench(runMqttBench(rateK));
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    const next = runMqttBench(rateK);
+    setBench(next);
+    setHeadSlot(next.ringHead % BUFFER_SLOTS);
+  }, [rateK, wasmStatus]);
 
   useEffect(() => {
     if (shouldReduceMotion) return;
@@ -24,6 +45,20 @@ export function MqttGoDiagram() {
     }, intervalMs);
     return () => clearInterval(id);
   }, [rateK, shouldReduceMotion]);
+
+  const {
+    goRamMb,
+    electronRamMb,
+    goLatencyMs,
+    electronLatencyMs,
+    bufferFillPct,
+    deltaReductionPct,
+    messagesProcessed,
+    emittedMessages,
+    goExecUs,
+    wasmHeapBytes,
+    isWasmLive,
+  } = bench;
 
   const goRamPct = Math.min(100, Math.round((goRamMb / 1000) * 100));
   const electronRamPct = Math.min(100, Math.round((electronRamMb / 1000) * 100));
@@ -38,9 +73,34 @@ export function MqttGoDiagram() {
             Go Concurrency Core • Ring-Buffer &amp; RAM Profiler
           </h3>
         </div>
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono border border-emerald-500/30 bg-emerald-500/10 text-[var(--badge-emerald-text)] font-semibold">
-          Go Binary: {goRamMb} MB (&lt; 100 MB)
-        </span>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span
+            data-testid="mqtt-wasm-status"
+            className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono border font-semibold ${
+              isWasmLive
+                ? 'border-emerald-500/30 bg-emerald-500/10 text-[var(--badge-emerald-text)]'
+                : 'border-[var(--line)] bg-[var(--bg)]/60 text-[var(--muted)]'
+            }`}
+          >
+            <span
+              className={`w-1.5 h-1.5 rounded-full ${
+                isWasmLive
+                  ? 'bg-emerald-400'
+                  : wasmStatus === 'loading'
+                  ? 'bg-amber-400'
+                  : 'bg-[var(--muted)]'
+              }`}
+            />
+            {isWasmLive
+              ? 'GO 1.27 WASM LIVE'
+              : wasmStatus === 'loading'
+              ? 'GO 1.27 WASM LOADING'
+              : 'DETERMINISTIC FALLBACK'}
+          </span>
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono border border-emerald-500/30 bg-emerald-500/10 text-[var(--badge-emerald-text)] font-semibold tabular-nums">
+            Go Binary: {goRamMb} MB (&lt; 100 MB)
+          </span>
+        </div>
       </div>
 
       {/* Throughput Slider Controls */}
@@ -52,7 +112,7 @@ export function MqttGoDiagram() {
           >
             <Gauge className="w-4 h-4 text-[var(--accent)]" />
             <span>Simulated Broker Load:</span>
-            <span className="text-[var(--accent)] font-bold">{rateK},000 msg/s</span>
+            <span className="text-[var(--accent)] font-bold tabular-nums">{rateK},000 msg/s</span>
           </label>
 
           <div className="flex items-center gap-1.5">
@@ -99,7 +159,7 @@ export function MqttGoDiagram() {
           <span className="text-[var(--text)] font-semibold">
             SQLite WAL + In-Memory Ring Buffer (Time-Travel Window)
           </span>
-          <span className="text-[var(--muted)]">
+          <span className="text-[var(--muted)] tabular-nums">
             Occupancy: <strong className="text-[var(--accent-2)]">{bufferFillPct}%</strong> • Head #{headSlot.toString().padStart(2, '0')}
           </span>
         </div>
@@ -125,6 +185,18 @@ export function MqttGoDiagram() {
             );
           })}
         </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[10px] font-mono text-[var(--muted)] tabular-nums">
+          <span>
+            Delta Engine: <strong className="text-[var(--text)]">{messagesProcessed.toLocaleString()}</strong> frames →{' '}
+            <strong className="text-[var(--badge-emerald-text)]">{emittedMessages.toLocaleString()}</strong> emitted (-{deltaReductionPct}%)
+          </span>
+          <span>
+            {isWasmLive
+              ? `Go exec: ${goExecUs.toFixed(1)} µs • WASM heap: ${(wasmHeapBytes / 1024).toFixed(0)} KB`
+              : 'Ring capacity: 256 slots'}
+          </span>
+        </div>
       </div>
 
       {/* Go vs Electron Comparison Bars */}
@@ -141,8 +213,8 @@ export function MqttGoDiagram() {
               <Cpu className="w-3.5 h-3.5 text-[var(--badge-emerald-text)]" />
               MQTT-GO (Go + Embedded React)
             </span>
-            <span className="text-[var(--badge-emerald-text)] font-bold">
-              {goRamMb} MB • {goLatencyMs} ms
+            <span className="text-[var(--badge-emerald-text)] font-bold tabular-nums">
+              {goRamMb} MB • {goLatencyMs.toFixed(2)} ms
             </span>
           </div>
           <div className="h-3 w-full rounded-full bg-[var(--surface-hover)] border border-[var(--line)] overflow-hidden">
@@ -160,7 +232,7 @@ export function MqttGoDiagram() {
               <HardDrive className="w-3.5 h-3.5 text-rose-400" />
               Typical Electron Client (Chromium)
             </span>
-            <span className="text-rose-700 dark:text-rose-400 font-semibold">
+            <span className="text-rose-700 dark:text-rose-400 font-semibold tabular-nums">
               {electronRamMb} MB • {electronLatencyMs} ms
             </span>
           </div>
@@ -177,15 +249,15 @@ export function MqttGoDiagram() {
       <div className="grid grid-cols-3 gap-2.5">
         <div className="rounded-xl border border-[var(--line)] bg-[var(--bg)]/40 p-2.5">
           <div className="text-[10px] font-mono uppercase text-[var(--muted)]">Go RAM</div>
-          <div className="text-sm font-mono font-bold text-[var(--badge-emerald-text)]">{goRamMb} MB</div>
+          <div className="text-sm font-mono font-bold text-[var(--badge-emerald-text)] tabular-nums">{goRamMb} MB</div>
         </div>
         <div className="rounded-xl border border-[var(--line)] bg-[var(--bg)]/40 p-2.5">
           <div className="text-[10px] font-mono uppercase text-[var(--muted)]">Buffer Latency</div>
-          <div className="text-sm font-mono font-bold text-[var(--accent)]">{goLatencyMs} ms</div>
+          <div className="text-sm font-mono font-bold text-[var(--accent)] tabular-nums">{goLatencyMs.toFixed(2)} ms</div>
         </div>
         <div className="rounded-xl border border-[var(--line)] bg-[var(--bg)]/40 p-2.5">
           <div className="text-[10px] font-mono uppercase text-[var(--muted)]">vs Electron</div>
-          <div className="text-sm font-mono font-bold text-[var(--text)]">
+          <div className="text-sm font-mono font-bold text-[var(--text)] tabular-nums">
             {(electronRamMb / goRamMb).toFixed(1)}x lighter
           </div>
         </div>
