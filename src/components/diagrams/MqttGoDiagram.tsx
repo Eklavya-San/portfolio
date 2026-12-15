@@ -1,330 +1,193 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { Gauge, Cpu, HardDrive } from 'lucide-react';
+import { useReducedMotion } from 'motion/react';
 
-interface DiagramNode {
-  id: string;
-  title: string;
-  subtitle: string;
-  role: string;
-  tech: string;
-  metric: string;
-  details: string;
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-  color: string;
-}
-
-const NODES: DiagramNode[] = [
-  {
-    id: 'brokers',
-    title: 'Industrial Brokers',
-    subtitle: 'Multi-Broker Streams',
-    role: 'Parallel ingestion from edge & cloud brokers',
-    tech: 'EMQX • Mosquitto • HiveMQ • AWS IoT',
-    metric: 'Multi-Broker TLS / WS',
-    details: 'Maintains concurrent TLS connections across distributed factory brokers, managing keep-alive pings and automatic reconnect backoff jitter.',
-    x: 30,
-    y: 80,
-    w: 175,
-    h: 80,
-    color: '#06b6d4',
-  },
-  {
-    id: 'go-core',
-    title: 'Go Concurrency Core',
-    subtitle: 'Channel Multiplexer',
-    role: 'Low-latency packet routing & topic filtering',
-    tech: 'Go • Goroutines • Channel Multiplexing',
-    metric: 'High-Concurrency Streaming',
-    details: 'Concurrent Go channel multiplexing handles bursty telemetry packets, topic filtering, and payload parsing with low-latency dispatch.',
-    x: 270,
-    y: 80,
-    w: 190,
-    h: 80,
-    color: '#10b981',
-  },
-  {
-    id: 'sqlite-store',
-    title: 'SQLite Time-Travel Store',
-    subtitle: 'Ring Buffer & Disk WAL',
-    role: 'Instant replay & historical packet scrubbing',
-    tech: 'In-Memory Ring Buffer • SQLite WAL Mode',
-    metric: 'Time-Travel Timeline Scrubbing',
-    details: 'Combines an in-memory ring buffer for immediate UI time-travel scrubbing with a write-ahead log for persistent message inspection.',
-    x: 525,
-    y: 80,
-    w: 185,
-    h: 80,
-    color: '#f59e0b',
-  },
-  {
-    id: 'react-ui',
-    title: 'Embedded React UI',
-    subtitle: 'Single Binary Frontend',
-    role: 'Lightweight desktop inspector dashboard',
-    tech: 'React • Tailwind CSS • WebSockets',
-    metric: '< 100 MB RAM Footprint',
-    details: 'Runs inside a single compiled native Go binary; delivers instantaneous message filtering, topic tree navigation, and live diffing within an active RAM footprint under 100MB.',
-    x: 775,
-    y: 80,
-    w: 120,
-    h: 80,
-    color: '#10b981',
-  },
-];
+const BUFFER_SLOTS = 16;
 
 export function MqttGoDiagram() {
-  const [activeNodeId, setActiveNodeId] = useState<string>('go-core');
-  const activeNode = NODES.find((n) => n.id === activeNodeId) ?? NODES[1];
+  const [rateK, setRateK] = useState<number>(10); // 1k to 25k msg/s
+  const [headSlot, setHeadSlot] = useState<number>(0);
+  const shouldReduceMotion = useReducedMotion();
+
+  // Simulated deterministic metrics based on msg/sec load (1k -> 25k)
+  const goRamMb = Math.round(36 + rateK * 1.92); // 38 MB @ 1k -> 84 MB @ 25k (< 100 MB)
+  const electronRamMb = Math.round(320 + rateK * 23.2); // 343 MB @ 1k -> 900 MB @ 25k
+  const goLatencyMs = (0.35 + rateK * 0.058).toFixed(2); // 0.41 ms -> 1.80 ms
+  const electronLatencyMs = Math.round(12 + rateK * 5.4); // 17 ms -> 147 ms
+  const bufferFillPct = Math.min(92, Math.round(18 + rateK * 2.8));
+
+  useEffect(() => {
+    if (shouldReduceMotion) return;
+    const intervalMs = Math.max(70, Math.round(420 - rateK * 13));
+    const id = setInterval(() => {
+      setHeadSlot((prev) => (prev + 1) % BUFFER_SLOTS);
+    }, intervalMs);
+    return () => clearInterval(id);
+  }, [rateK, shouldReduceMotion]);
+
+  const goRamPct = Math.min(100, Math.round((goRamMb / 1000) * 100));
+  const electronRamPct = Math.min(100, Math.round((electronRamMb / 1000) * 100));
 
   return (
-    <div className="w-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6 space-y-4 shadow-xl">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/5 pb-3">
+    <div className="w-full rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-4 sm:p-5 space-y-4">
+      {/* Lab Header */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] pb-3">
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-[var(--accent)]" />
-          <h3 className="text-sm font-semibold text-[var(--text)]">
-            High-Concurrency Architecture &amp; Time-Travel Storage
+          <h3 className="text-xs sm:text-sm font-mono font-semibold text-[var(--text)]">
+            Go Concurrency Core • Ring-Buffer &amp; RAM Profiler
           </h3>
         </div>
-        <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-xs font-mono border border-emerald-500/20 bg-emerald-500/10 text-[var(--badge-emerald-text)]">
-          <span>Active Memory: &lt; 100 MB</span>
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono border border-emerald-500/30 bg-emerald-500/10 text-[var(--badge-emerald-text)] font-semibold">
+          Go Binary: {goRamMb} MB (&lt; 100 MB)
+        </span>
+      </div>
+
+      {/* Throughput Slider Controls */}
+      <div className="rounded-xl border border-[var(--line)] bg-[var(--bg)]/60 p-3.5 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <label
+            htmlFor="mqtt-rate-slider"
+            className="text-xs font-mono font-semibold text-[var(--text)] flex items-center gap-2"
+          >
+            <Gauge className="w-4 h-4 text-[var(--accent)]" />
+            <span>Simulated Broker Load:</span>
+            <span className="text-[var(--accent)] font-bold">{rateK},000 msg/s</span>
+          </label>
+
+          <div className="flex items-center gap-1.5">
+            {[1, 10, 25].map((preset) => (
+              <button
+                key={preset}
+                type="button"
+                onClick={() => setRateK(preset)}
+                className={`px-2.5 py-1 rounded-full text-[11px] font-mono border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
+                  rateK === preset
+                    ? 'bg-[var(--accent)] text-[var(--on-accent)] border-[var(--accent)] font-semibold'
+                    : 'bg-[var(--surface)] text-[var(--muted)] border-[var(--line)] hover:text-[var(--text)] hover:border-[var(--accent)]'
+                }`}
+              >
+                {preset}k
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <input
+          id="mqtt-rate-slider"
+          type="range"
+          min={1}
+          max={25}
+          step={1}
+          value={rateK}
+          onChange={(e) => setRateK(Number(e.target.value))}
+          aria-label="Message throughput in thousands per second"
+          aria-valuetext={`${rateK},000 messages per second`}
+          className="w-full accent-[var(--accent)] cursor-pointer h-2 rounded-lg bg-[var(--surface-hover)]"
+        />
+
+        <div className="flex justify-between text-[10px] font-mono text-[var(--muted)]">
+          <span>1k msg/s (Idle)</span>
+          <span>10k msg/s (Line Burst)</span>
+          <span>25k msg/s (Plant Peak)</span>
         </div>
       </div>
 
-      {/* Responsive SVG Diagram */}
-      <div className="relative w-full overflow-hidden rounded-xl border border-white/5 bg-black/50 p-2">
-        <svg
-          viewBox="0 0 925 240"
-          className="w-full h-auto block select-none"
-        >
-          <defs>
-            <style>{`
-              @keyframes mqttFlowLinear {
-                from { stroke-dashoffset: 28; }
-                to { stroke-dashoffset: 0; }
-              }
-              @keyframes mqttFlowBidi {
-                0% { stroke-dashoffset: 0; }
-                50% { stroke-dashoffset: 28; }
-                100% { stroke-dashoffset: 0; }
-              }
-              .mqtt-forward-flow {
-                animation: mqttFlowLinear 1.3s linear infinite;
-              }
-              .mqtt-bidi-flow {
-                animation: mqttFlowLinear 1.6s linear infinite;
-              }
-              @media (prefers-reduced-motion: reduce) {
-                .mqtt-forward-flow, .mqtt-bidi-flow {
-                  animation: none !important;
-                  stroke-dashoffset: 0 !important;
-                }
-              }
-            `}</style>
+      {/* Ring Buffer Visualizer */}
+      <div className="rounded-xl border border-[var(--line)] bg-[var(--bg)]/50 p-3.5 space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+          <span className="text-[var(--text)] font-semibold">
+            SQLite WAL + In-Memory Ring Buffer (Time-Travel Window)
+          </span>
+          <span className="text-[var(--muted)]">
+            Occupancy: <strong className="text-[var(--accent-2)]">{bufferFillPct}%</strong> • Head #{headSlot.toString().padStart(2, '0')}
+          </span>
+        </div>
 
-            <filter id="mqttGlow" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="3" result="blur" />
-              <feComposite in="SourceGraphic" in2="blur" operator="over" />
-            </filter>
-          </defs>
-
-          {/* Guide Line */}
-          <line x1="0" y1="120" x2="925" y2="120" stroke="rgba(255,255,255,0.03)" strokeWidth="1" strokeDasharray="3 6" />
-
-          {/* Static Connection Lines */}
-          <g stroke="rgba(255,255,255,0.12)" strokeWidth="2" strokeLinecap="round">
-            <line x1="205" y1="120" x2="270" y2="120" />
-            <line x1="460" y1="120" x2="525" y2="120" />
-            <line x1="710" y1="120" x2="775" y2="120" />
-          </g>
-
-          {/* Animated Connecting Pulses */}
-          <g strokeWidth="2.5" strokeLinecap="round">
-            {/* Brokers -> Go Core */}
-            <line
-              x1="205"
-              y1="120"
-              x2="270"
-              y2="120"
-              stroke="#06b6d4"
-              strokeDasharray="4 6"
-              className="mqtt-forward-flow"
-            />
-            {/* Go Core <-> SQLite Store */}
-            <line
-              x1="460"
-              y1="120"
-              x2="525"
-              y2="120"
-              stroke="#f59e0b"
-              strokeDasharray="4 6"
-              className="mqtt-bidi-flow"
-            />
-            {/* SQLite / Go -> React UI */}
-            <line
-              x1="710"
-              y1="120"
-              x2="775"
-              y2="120"
-              stroke="#10b981"
-              strokeDasharray="4 6"
-              className="mqtt-forward-flow"
-            />
-          </g>
-
-          {/* Arrow Heads */}
-          <g fill="rgba(255,255,255,0.4)">
-            <polygon points="268,117 273,120 268,123" />
-            <polygon points="523,117 528,120 523,123" />
-            <polygon points="462,117 457,120 462,123" />
-            <polygon points="773,117 778,120 773,123" />
-          </g>
-
-          {/* Diagram Nodes */}
-          {NODES.map((node) => {
-            const isActive = node.id === activeNodeId;
+        <div className="grid grid-cols-8 sm:grid-cols-16 gap-1.5" aria-hidden="true">
+          {Array.from({ length: BUFFER_SLOTS }).map((_, idx) => {
+            const distance = (headSlot - idx + BUFFER_SLOTS) % BUFFER_SLOTS;
+            const isHead = distance === 0;
+            const isWarm = distance > 0 && distance <= Math.max(2, Math.round(rateK / 4));
             return (
-              <g
-                key={node.id}
-                tabIndex={0}
-                role="button"
-                className="cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
-                onClick={() => setActiveNodeId(node.id)}
-                onMouseEnter={() => setActiveNodeId(node.id)}
-                onFocus={() => setActiveNodeId(node.id)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    setActiveNodeId(node.id);
-                  }
-                }}
+              <div
+                key={idx}
+                className={`h-7 rounded-md border transition-colors duration-150 flex items-center justify-center text-[9px] font-mono ${
+                  isHead
+                    ? 'bg-[var(--accent)] border-[var(--accent)] text-[var(--on-accent)] font-bold'
+                    : isWarm
+                    ? 'bg-[var(--accent-muted)] border-[var(--accent)]/40 text-[var(--accent)]'
+                    : 'bg-[var(--surface)] border-[var(--line)] text-[var(--muted)]'
+                }`}
               >
-                {/* Node Box */}
-                <rect
-                  x={node.x}
-                  y={node.y}
-                  width={node.w}
-                  height={node.h}
-                  rx="12"
-                  fill={isActive ? 'rgba(16, 185, 129, 0.08)' : '#0b0f17'}
-                  stroke={isActive ? node.color : 'rgba(255,255,255,0.1)'}
-                  strokeWidth={isActive ? '2' : '1'}
-                  filter={isActive ? 'url(#mqttGlow)' : undefined}
-                  className="transition-[stroke,fill] duration-200"
-                />
-
-                {/* Node Status Dot */}
-                <circle
-                  cx={node.x + 14}
-                  cy={node.y + 18}
-                  r={isActive ? '5' : '4'}
-                  fill={node.color}
-                />
-
-                {/* Node Title */}
-                <text
-                  x={node.x + 24}
-                  y={node.y + 22}
-                  fill="#f9fafb"
-                  fontSize="11"
-                  fontWeight="600"
-                  fontFamily="Inter, sans-serif"
-                >
-                  {node.title}
-                </text>
-
-                {/* Node Subtitle */}
-                <text
-                  x={node.x + 12}
-                  y={node.y + 40}
-                  fill="#9ca3af"
-                  fontSize="9"
-                  fontFamily="JetBrains Mono, monospace"
-                >
-                  {node.subtitle}
-                </text>
-
-                {/* Node Metric Tag */}
-                <rect
-                  x={node.x + 10}
-                  y={node.y + 52}
-                  width={node.w - 20}
-                  height="18"
-                  rx="4"
-                  fill="rgba(0,0,0,0.4)"
-                  stroke="rgba(255,255,255,0.05)"
-                />
-                <text
-                  x={node.x + 16}
-                  y={node.y + 64}
-                  fill={node.color}
-                  fontSize="8.5"
-                  fontWeight="500"
-                  fontFamily="JetBrains Mono, monospace"
-                >
-                  {node.metric}
-                </text>
-              </g>
+                {idx.toString(16).toUpperCase()}
+              </div>
             );
           })}
-        </svg>
-      </div>
-
-      {/* Defensible Architecture Capabilities */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-        <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-3 space-y-1.5">
-          <div className="flex items-center justify-between text-xs font-mono">
-            <span className="text-[var(--text)] font-semibold">Lightweight Native Runtime</span>
-            <span className="text-[var(--badge-emerald-text)] font-bold">&lt; 100 MB RAM</span>
-          </div>
-          <p className="text-xs text-[var(--muted)] leading-relaxed">
-            Compiled Go runtime with embedded React UI and local SQLite ring buffer designed for minimal workstation memory usage.
-          </p>
-        </div>
-
-        <div className="rounded-xl border border-white/5 bg-black/30 p-3 space-y-1.5">
-          <div className="flex items-center justify-between text-xs font-mono">
-            <span className="text-[var(--text)] font-semibold">Industrial Protocol Support</span>
-            <span className="text-[var(--badge-cyan-text)] font-mono">MQTT 3.1.1 / 5.0</span>
-          </div>
-          <p className="text-xs text-[var(--muted)] leading-relaxed">
-            Concurrent multi-broker streaming over TLS and WebSockets with automatic reconnect backoff jitter for factory networks.
-          </p>
         </div>
       </div>
 
-      {/* Dynamic Node Inspector Panel */}
-      <div className="rounded-xl border border-white/10 bg-black/40 p-4 space-y-2">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 border-b border-white/5 pb-2">
-          <div className="flex items-center gap-2">
-            <span
-              className="w-2.5 h-2.5 rounded-full"
-              style={{ backgroundColor: activeNode.color }}
-            />
-            <h4 className="text-sm font-bold text-[var(--text)]">
-              {activeNode.title}
-            </h4>
-            <span className="text-xs font-mono text-[var(--muted)]">
-              ({activeNode.subtitle})
+      {/* Go vs Electron Comparison Bars */}
+      <div className="rounded-xl border border-[var(--line)] bg-[var(--bg)]/50 p-3.5 space-y-3.5">
+        <div className="flex items-center justify-between text-[11px] font-mono">
+          <span className="font-semibold text-[var(--text)]">Active Memory Footprint Comparison</span>
+          <span className="text-[var(--muted)]">Lower is better</span>
+        </div>
+
+        {/* Native Go */}
+        <div className="space-y-1.5">
+          <div className="flex items-center justify-between text-xs font-mono">
+            <span className="text-[var(--text)] font-semibold flex items-center gap-1.5">
+              <Cpu className="w-3.5 h-3.5 text-[var(--badge-emerald-text)]" />
+              MQTT-GO (Go + Embedded React)
+            </span>
+            <span className="text-[var(--badge-emerald-text)] font-bold">
+              {goRamMb} MB • {goLatencyMs} ms
             </span>
           </div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono border border-white/10 bg-white/5 text-[var(--text)]">
-            <span className="text-[var(--accent)]">Metric:</span>
-            <span>{activeNode.metric}</span>
+          <div className="h-3 w-full rounded-full bg-[var(--surface-hover)] border border-[var(--line)] overflow-hidden">
+            <div
+              className="h-full rounded-full bg-emerald-500 transition-all duration-200"
+              style={{ width: `${Math.max(6, goRamPct)}%` }}
+            />
           </div>
         </div>
 
-        <p className="text-xs text-[var(--muted)] leading-relaxed">
-          {activeNode.details}
-        </p>
+        {/* Electron */}
+        <div className="space-y-1.5">
+          <div className="flex items-center justify-between text-xs font-mono">
+            <span className="text-[var(--muted)] flex items-center gap-1.5">
+              <HardDrive className="w-3.5 h-3.5 text-rose-400" />
+              Typical Electron Client (Chromium)
+            </span>
+            <span className="text-rose-700 dark:text-rose-400 font-semibold">
+              {electronRamMb} MB • {electronLatencyMs} ms
+            </span>
+          </div>
+          <div className="h-3 w-full rounded-full bg-[var(--surface-hover)] border border-[var(--line)] overflow-hidden">
+            <div
+              className="h-full rounded-full bg-rose-500/75 transition-all duration-200"
+              style={{ width: `${electronRamPct}%` }}
+            />
+          </div>
+        </div>
+      </div>
 
-        <div className="flex flex-wrap items-center gap-3 pt-1 text-[11px] font-mono">
-          <span className="text-[var(--muted-dark)]">Implementation:</span>
-          <span className="text-[var(--text)]">{activeNode.tech}</span>
-          <span className="text-[var(--muted-dark)]">•</span>
-          <span className="text-[var(--muted-dark)]">Role:</span>
-          <span className="text-[var(--accent-2)]">{activeNode.role}</span>
+      {/* Bottom Metric Strip */}
+      <div className="grid grid-cols-3 gap-2.5">
+        <div className="rounded-xl border border-[var(--line)] bg-[var(--bg)]/40 p-2.5">
+          <div className="text-[10px] font-mono uppercase text-[var(--muted)]">Go RAM</div>
+          <div className="text-sm font-mono font-bold text-[var(--badge-emerald-text)]">{goRamMb} MB</div>
+        </div>
+        <div className="rounded-xl border border-[var(--line)] bg-[var(--bg)]/40 p-2.5">
+          <div className="text-[10px] font-mono uppercase text-[var(--muted)]">Buffer Latency</div>
+          <div className="text-sm font-mono font-bold text-[var(--accent)]">{goLatencyMs} ms</div>
+        </div>
+        <div className="rounded-xl border border-[var(--line)] bg-[var(--bg)]/40 p-2.5">
+          <div className="text-[10px] font-mono uppercase text-[var(--muted)]">vs Electron</div>
+          <div className="text-sm font-mono font-bold text-[var(--text)]">
+            {(electronRamMb / goRamMb).toFixed(1)}x lighter
+          </div>
         </div>
       </div>
     </div>
