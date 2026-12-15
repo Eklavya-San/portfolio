@@ -31,6 +31,9 @@ html.dark {
   --badge-cyan-text: #22d3ee;
 
   --card-shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.6);
+  --bento-border: rgba(255, 255, 255, 0.08);
+  --bento-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+  --bento-radial: radial-gradient(120% 80% at 50% 0%, rgba(128, 140, 255, 0.07) 0%, transparent 65%);
   color-scheme: dark;
 }
 
@@ -64,6 +67,9 @@ html.light {
   --badge-cyan-text: #155e75;
 
   --card-shadow: 0 4px 20px -2px rgba(20, 19, 17, 0.05);
+  --bento-border: rgba(20, 19, 17, 0.09);
+  --bento-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.75);
+  --bento-radial: radial-gradient(120% 80% at 50% 0%, rgba(47, 59, 255, 0.045) 0%, transparent 65%);
   color-scheme: light;
 }
 
@@ -154,6 +160,8 @@ html {
 body {
   min-height: 100dvh;
   background-color: var(--bg);
+  background-image: var(--bento-radial);
+  background-attachment: fixed;
   color: var(--text);
   margin: 0;
   transition: background-color 0.2s ease, color 0.2s ease;
@@ -387,6 +395,24 @@ html.dark .highlight-marker::after {
 }
 
 
+/* ==========================================================================
+   2026 Bento Hairline Surfaces & Radial Depth
+   ========================================================================== */
+.bento-card {
+  position: relative;
+  border: 1px solid var(--bento-border, var(--border));
+  background: var(--surface);
+  background-image: var(--bento-radial);
+  box-shadow: var(--bento-highlight), var(--card-shadow);
+  transition: border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bento-card:hover {
+  border-color: var(--border-focus);
+}
+
 /* Reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -396,6 +422,11 @@ html.dark .highlight-marker::after {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .terminal-cursor {
+    animation: none !important;
+    opacity: 1 !important;
   }
 }
 

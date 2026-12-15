@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Copy, Check, ExternalLink } from 'lucide-react';
 
 interface ContactTerminalProps {
@@ -7,13 +7,78 @@ interface ContactTerminalProps {
   location?: string;
 }
 
+interface TerminalEntry {
+  id: number;
+  command: string;
+  lines: Array<{ text: string; tone?: 'default' | 'accent' | 'cyan' | 'amber' | 'muted' | 'error' }>;
+}
+
+const SUPPORTED_COMMANDS = [
+  'help',
+  'whoami',
+  'metrics',
+  'stack',
+  'mqtt tail',
+  'contact',
+  'clear',
+] as const;
+
+const PROMPT_PREFIX = 'eklavya@maharashtra:~$';
+
 export function ContactTerminal({
   email = 'eklavyaghodake@gmail.com',
   phone = '+91 77219 01494',
   location = 'Maharashtra, India',
 }: ContactTerminalProps) {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
-  const [extraLogs, setExtraLogs] = useState<string[]>([]);
+  const [inputValue, setInputValue] = useState('');
+  const [commandHistory, setCommandHistory] = useState<string[]>([]);
+  const [historyIndex, setHistoryIndex] = useState<number>(-1);
+  const [entries, setEntries] = useState<TerminalEntry[]>([
+    {
+      id: 1,
+      command: 'whoami',
+      lines: [
+        {
+          text: 'Senior Software Engineer — Software R&D Lead / Manager',
+          tone: 'muted',
+        },
+      ],
+    },
+    {
+      id: 2,
+      command: 'cat contact.json',
+      lines: [
+        { text: `{`, tone: 'default' },
+        { text: `  "email": "${email}",`, tone: 'amber' },
+        { text: `  "phone": "${phone}",`, tone: 'amber' },
+        { text: `  "location": "${location}",`, tone: 'amber' },
+        { text: `  "specialization": "High-Throughput Streaming & Telemetry",`, tone: 'cyan' },
+        { text: `  "status": "listening on all interfaces"`, tone: 'accent' },
+        { text: `}`, tone: 'default' },
+      ],
+    },
+    {
+      id: 3,
+      command: './open_to --roles --collabs',
+      lines: [
+        {
+          text: '[OK] Available for engineering leadership & distributed system design.',
+          tone: 'accent',
+        },
+      ],
+    },
+  ]);
+
+  const inputRef = useRef<HTMLInputElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const nextIdRef = useRef(4);
+
+  useEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+    }
+  }, [entries]);
 
   const handleCopy = (key: string, value: string) => {
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
@@ -24,34 +89,172 @@ export function ContactTerminal({
     }
   };
 
-  const executeCommand = (cmd: string) => {
+  const buildOutputForCommand = (rawCmd: string): TerminalEntry['lines'] | 'CLEAR' => {
+    const cmd = rawCmd.trim().toLowerCase();
+
     if (cmd === 'clear') {
-      setExtraLogs([]);
+      return 'CLEAR';
+    }
+
+    if (cmd === 'help') {
+      return [
+        { text: 'Available commands (Tab to autocomplete, ↑/↓ for history):', tone: 'cyan' },
+        { text: '  whoami      Role, leadership scope, and domain background', tone: 'default' },
+        { text: '  metrics     Verified production & open-source impact', tone: 'default' },
+        { text: '  stack       Languages, distributed systems, IoT & AI tools', tone: 'default' },
+        { text: '  mqtt tail   Sample industrial edge telemetry stream', tone: 'default' },
+        { text: '  contact     JSON contact card & direct channels', tone: 'default' },
+        { text: '  clear       Clear terminal output', tone: 'default' },
+      ];
+    }
+
+    if (cmd === 'whoami') {
+      return [
+        { text: 'Eklavya Ghodake — Software R&D Lead / Manager @ Yantramedhavi India', tone: 'accent' },
+        { text: 'Foundation: Mechanical Engineering + CDAC PG-DAC', tone: 'muted' },
+        { text: 'Focus: High-throughput telemetry, distributed backends & applied industrial AI', tone: 'default' },
+      ];
+    }
+
+    if (cmd === 'metrics') {
+      return [
+        { text: '[VERIFIED IMPACT]', tone: 'cyan' },
+        { text: '  • 70%      less DB storage (event-driven + aggregated time-series)', tone: 'accent' },
+        { text: '  • 0        data loss recovering corrupted production MongoDB clusters', tone: 'accent' },
+        { text: '  • < 100 MB RAM footprint of MQTT-GO (vs Electron-based tools)', tone: 'default' },
+        { text: '  • 99.9%+   platform uptime across enterprise deployments', tone: 'default' },
+      ];
+    }
+
+    if (cmd === 'stack') {
+      return [
+        { text: 'Backend & Streaming : Core Java · Spring Boot · Go · Node.js · Redis Pub/Sub', tone: 'default' },
+        { text: 'Data & Persistence  : MongoDB (Replica Sets) · PostgreSQL · SQLite', tone: 'default' },
+        { text: 'Industrial & Edge   : MQTT / EMQX · Python Daemons · Linux · Docker · Nginx', tone: 'cyan' },
+        { text: 'Applied AI & Tooling: On-Prem RAG · Ollama · ASME GD&T Vision · MCP', tone: 'amber' },
+      ];
+    }
+
+    if (cmd === 'mqtt tail') {
+      return [
+        { text: '[SUB] emqx://factory-floor/v1/# (qos=1, on-change compression=ON)', tone: 'cyan' },
+        { text: '  17:42:01.014  cnc/vmc-04/spindle   {"rpm":11840,"load_pct":64.2,"state":"CUT"}', tone: 'default' },
+        { text: '  17:42:01.219  cnc/vmc-04/coolant   {"delta_only":true,"flow_lpm":18.4,"ok":true}', tone: 'accent' },
+        { text: '  17:42:01.502  edge/gw-02/buffer    {"ring_used_mb":42.8,"dropped":0,"lag_ms":1.4}', tone: 'default' },
+        { text: '  17:42:01.890  qa/ctq-vision/frame  {"datum":"A|B","tol":"0.05","schema":"valid"}', tone: 'amber' },
+      ];
+    }
+
+    if (cmd === 'contact' || cmd === 'cat contact.json') {
+      return [
+        { text: `{`, tone: 'default' },
+        { text: `  "email": "${email}",`, tone: 'amber' },
+        { text: `  "phone": "${phone}",`, tone: 'amber' },
+        { text: `  "location": "${location}",`, tone: 'amber' },
+        { text: `  "status": "listening on all interfaces"`, tone: 'accent' },
+        { text: `}`, tone: 'default' },
+      ];
+    }
+
+    return [
+      {
+        text: `zsh: command not found: ${rawCmd.trim()} — type 'help' for available commands.`,
+        tone: 'error',
+      },
+    ];
+  };
+
+  const runCommand = (rawCmd: string) => {
+    const trimmed = rawCmd.trim();
+    if (!trimmed) return;
+
+    const result = buildOutputForCommand(trimmed);
+    setCommandHistory((prev) => [...prev, trimmed]);
+    setHistoryIndex(-1);
+    setInputValue('');
+
+    if (result === 'CLEAR') {
+      setEntries([]);
       return;
     }
-    if (cmd === 'uname -a') {
-      setExtraLogs((prev) => [
-        ...prev,
-        `eklavya@maharashtra:~$ uname -a`,
-        `Linux telemetry-node 6.8.0-industrial-rt #1 SMP PREEMPT_RT x86_64 GNU/Linux`,
-      ]);
-    } else if (cmd === 'status') {
-      setExtraLogs((prev) => [
-        ...prev,
-        `eklavya@maharashtra:~$ ./check-status.sh`,
-        `[HEALTH] Systems nominal. Redis buffer: OK. MongoDB Replica: SYNCHRONIZED.`,
-      ]);
-    } else if (cmd === 'stack') {
-      setExtraLogs((prev) => [
-        ...prev,
-        `eklavya@maharashtra:~$ ./list-stack.sh`,
-        `Core Java · Spring Boot · Node.js · TypeScript · Go · Python · MongoDB · Redis · MQTT · Docker`,
-      ]);
+
+    const id = nextIdRef.current++;
+    setEntries((prev) => [...prev, { id, command: trimmed, lines: result }]);
+  };
+
+  const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      runCommand(inputValue);
+      return;
+    }
+
+    if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (commandHistory.length === 0) return;
+      const nextIdx = historyIndex === -1 ? commandHistory.length - 1 : Math.max(0, historyIndex - 1);
+      setHistoryIndex(nextIdx);
+      setInputValue(commandHistory[nextIdx]);
+      return;
+    }
+
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (commandHistory.length === 0 || historyIndex === -1) return;
+      const nextIdx = historyIndex + 1;
+      if (nextIdx >= commandHistory.length) {
+        setHistoryIndex(-1);
+        setInputValue('');
+      } else {
+        setHistoryIndex(nextIdx);
+        setInputValue(commandHistory[nextIdx]);
+      }
+      return;
+    }
+
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      const partial = inputValue.trim().toLowerCase();
+      if (!partial) {
+        setInputValue('help');
+        return;
+      }
+      const matches = SUPPORTED_COMMANDS.filter((c) => c.startsWith(partial));
+      if (matches.length === 1) {
+        setInputValue(matches[0]);
+      } else if (matches.length > 1) {
+        const id = nextIdRef.current++;
+        setEntries((prev) => [
+          ...prev,
+          {
+            id,
+            command: inputValue,
+            lines: [{ text: `completions: ${matches.join('  ')}`, tone: 'cyan' }],
+          },
+        ]);
+      }
+    }
+  };
+
+  const getToneClass = (tone?: TerminalEntry['lines'][number]['tone']) => {
+    switch (tone) {
+      case 'accent':
+        return 'text-emerald-400';
+      case 'cyan':
+        return 'text-cyan-300';
+      case 'amber':
+        return 'text-amber-300';
+      case 'muted':
+        return 'text-slate-400';
+      case 'error':
+        return 'text-rose-400';
+      default:
+        return 'text-slate-300';
     }
   };
 
   return (
-    <div className="brk rounded-2xl border border-[var(--border)] bg-[#05080a] dark:bg-[#05080a] text-slate-200 p-0 shadow-2xl overflow-hidden font-mono text-xs sm:text-sm">
+    <div className="brk rounded-2xl border border-[var(--border)] bg-[#05080a] dark:bg-[#05080a] text-slate-200 p-0 shadow-2xl overflow-hidden font-mono text-xs sm:text-sm focus-within:border-[var(--border-focus)]">
       {/* Terminal Title Bar */}
       <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/10 bg-black/50">
         <div className="flex items-center gap-2">
@@ -70,60 +273,62 @@ export function ContactTerminal({
         </div>
       </div>
 
-      {/* Terminal Body Content */}
-      <div className="p-4 sm:p-6 space-y-4 leading-relaxed overflow-x-auto text-slate-300">
-        <div>
-          <span className="text-emerald-400">eklavya@maharashtra:~$</span>{' '}
-          <span className="text-white font-medium">whoami</span>
-          <div className="text-slate-400 pl-2 sm:pl-4 pt-1">
-            Senior Software Engineer — Software R&D Lead / Manager
-          </div>
-        </div>
-
-        <div>
-          <span className="text-emerald-400">eklavya@maharashtra:~$</span>{' '}
-          <span className="text-white font-medium">cat contact.json</span>
-          <div className="pl-2 sm:pl-4 pt-1 text-slate-300 space-y-0.5">
-            <div>&#123;</div>
-            <div className="pl-4">
-              <span className="text-amber-300">"email"</span>: <span className="text-emerald-300">"{email}"</span>,
+      {/* Interactive Terminal Body */}
+      <div
+        ref={scrollRef}
+        onClick={() => {
+          const selection = typeof window !== 'undefined' ? window.getSelection()?.toString() : '';
+          if (!selection) {
+            inputRef.current?.focus();
+          }
+        }}
+        className="p-4 sm:p-5 space-y-3.5 leading-relaxed max-h-[380px] overflow-y-auto text-slate-300 cursor-text"
+      >
+        {entries.map((entry) => (
+          <div key={entry.id} className="space-y-1">
+            <div className="flex flex-wrap items-baseline gap-x-2">
+              <span className="text-emerald-400">{PROMPT_PREFIX}</span>
+              <span className="text-white font-medium">{entry.command}</span>
             </div>
-            <div className="pl-4">
-              <span className="text-amber-300">"phone"</span>: <span className="text-emerald-300">"{phone}"</span>,
+            <div className="pl-2 sm:pl-4 space-y-0.5 whitespace-pre-wrap break-words">
+              {entry.lines.map((line, lineIdx) => (
+                <div key={lineIdx} className={getToneClass(line.tone)}>
+                  {line.text}
+                </div>
+              ))}
             </div>
-            <div className="pl-4">
-              <span className="text-amber-300">"location"</span>: <span className="text-emerald-300">"{location}"</span>,
-            </div>
-            <div className="pl-4">
-              <span className="text-amber-300">"specialization"</span>: <span className="text-cyan-300">"High-Throughput Streaming &amp; Telemetry"</span>,
-            </div>
-            <div className="pl-4">
-              <span className="text-amber-300">"status"</span>: <span className="text-emerald-400 font-semibold">"listening on all interfaces"</span>
-            </div>
-            <div>&#125;</div>
-          </div>
-        </div>
-
-        <div>
-          <span className="text-emerald-400">eklavya@maharashtra:~$</span>{' '}
-          <span className="text-white font-medium">./open_to --roles --collabs</span>
-          <div className="text-emerald-400 pl-2 sm:pl-4 pt-1 flex items-center gap-2">
-            <span>[OK] Available for engineering leadership &amp; distributed system design.</span>
-          </div>
-        </div>
-
-        {/* Dynamic Extra Terminal Logs */}
-        {extraLogs.map((log, idx) => (
-          <div key={idx} className={log.startsWith('eklavya') ? 'text-white' : 'text-slate-400 pl-2 sm:pl-4'}>
-            {log}
           </div>
         ))}
 
-        {/* Active Prompt with Blinking Block Cursor */}
-        <div className="flex items-center gap-2 pt-1 text-emerald-400">
-          <span>eklavya@maharashtra:~$</span>
-          <span className="terminal-cursor" aria-hidden="true" />
-        </div>
+        {/* Live Typed Input Prompt */}
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            runCommand(inputValue);
+          }}
+          className="flex items-center gap-2 pt-1"
+        >
+          <label htmlFor="contact-terminal-input" className="text-emerald-400 shrink-0 select-none">
+            {PROMPT_PREFIX}
+          </label>
+          <div className="relative flex-1 flex items-center min-w-0">
+            <input
+              ref={inputRef}
+              id="contact-terminal-input"
+              type="text"
+              value={inputValue}
+              onChange={(e) => setInputValue(e.target.value)}
+              onKeyDown={handleKeyDown}
+              placeholder="type 'help' or press Tab..."
+              autoComplete="off"
+              autoCapitalize="off"
+              spellCheck={false}
+              aria-label="Interactive shell command input"
+              className="w-full bg-transparent text-white placeholder-slate-500 outline-none focus:outline-none focus-visible:outline-none caret-emerald-400 font-mono text-xs sm:text-sm"
+            />
+            {!inputValue && <span className="terminal-cursor shrink-0 ml-1" aria-hidden="true" />}
+          </div>
+        </form>
       </div>
 
       {/* Terminal Interactive Quick Actions & Command Chips */}
@@ -132,7 +337,7 @@ export function ContactTerminal({
           <button
             type="button"
             onClick={() => handleCopy('email', email)}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20 transition-colors cursor-pointer"
           >
             {copiedKey === 'email' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
             <span>{copiedKey === 'email' ? 'EMAIL COPIED' : 'COPY EMAIL'}</span>
@@ -141,7 +346,7 @@ export function ContactTerminal({
           <button
             type="button"
             onClick={() => handleCopy('phone', phone)}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-white/15 bg-white/5 text-slate-300 hover:bg-white/10 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-white/15 bg-white/5 text-slate-300 hover:bg-white/10 transition-colors cursor-pointer"
           >
             {copiedKey === 'phone' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
             <span>{copiedKey === 'phone' ? 'PHONE COPIED' : 'COPY PHONE'}</span>
@@ -156,30 +361,19 @@ export function ContactTerminal({
           </a>
         </div>
 
-        {/* Command Runner Chips */}
-        <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
+        {/* Quick-Run Command Chips */}
+        <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400">
           <span className="hidden md:inline">Run:</span>
-          <button
-            type="button"
-            onClick={() => executeCommand('status')}
-            className="px-2 py-0.5 rounded bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white transition-colors"
-          >
-            ./status
-          </button>
-          <button
-            type="button"
-            onClick={() => executeCommand('stack')}
-            className="px-2 py-0.5 rounded bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white transition-colors"
-          >
-            ./stack
-          </button>
-          <button
-            type="button"
-            onClick={() => executeCommand('clear')}
-            className="px-2 py-0.5 rounded bg-white/5 hover:bg-white/15 text-slate-400 hover:text-white transition-colors"
-          >
-            clear
-          </button>
+          {(['help', 'metrics', 'stack', 'mqtt tail', 'contact', 'clear'] as const).map((cmd) => (
+            <button
+              key={cmd}
+              type="button"
+              onClick={() => runCommand(cmd)}
+              className="px-2 py-0.5 rounded bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white transition-colors cursor-pointer"
+            >
+              {cmd}
+            </button>
+          ))}
         </div>
       </div>
     </div>
