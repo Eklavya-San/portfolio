@@ -97,7 +97,7 @@ export function Experience() {
                     </div>
                   </div>
 
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-black/40 border border-white/5 text-[var(--accent)] shrink-0 self-start sm:self-center">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-[var(--surface-hover)] border border-[var(--border)] text-[var(--accent)] shrink-0 self-start sm:self-center">
                     <Calendar className="w-3 h-3 text-[var(--accent)]" aria-hidden="true" />
                     <span>{exp.period}</span>
                   </div>
@@ -119,7 +119,7 @@ export function Experience() {
                     {exp.tags.map((tag, tIdx) => (
                       <span
                         key={tIdx}
-                        className="text-[11px] px-2.5 py-0.5 rounded-full font-mono bg-white/5 border border-white/5 text-[var(--muted)]"
+                        className="text-[11px] px-2.5 py-0.5 rounded-full font-mono bg-[var(--surface-hover)] border border-[var(--border-subtle)] text-[var(--muted)]"
                       >
                         {tag}
                       </span>
@@ -168,7 +168,7 @@ export function Experience() {
                         {talk.title}
                       </h4>
                     </div>
-                    <span className="text-xs font-mono text-[var(--muted-dark)] shrink-0 px-2 py-0.5 rounded bg-black/40 border border-white/5 sm:hidden">
+                    <span className="text-xs font-mono text-[var(--muted-dark)] shrink-0 px-2 py-0.5 rounded bg-[var(--surface-hover)] border border-[var(--border)] sm:hidden">
                       {talk.year}
                     </span>
                   </div>
@@ -182,7 +182,7 @@ export function Experience() {
                       {talk.tags.map((tag, tIdx) => (
                         <span
                           key={tIdx}
-                          className="text-[10px] px-2 py-0.5 rounded-full font-mono bg-black/40 border border-white/5 text-[var(--muted)]"
+                          className="text-[10px] px-2 py-0.5 rounded-full font-mono bg-[var(--surface-hover)] border border-[var(--border-subtle)] text-[var(--muted)]"
                         >
                           {tag}
                         </span>
@@ -198,7 +198,7 @@ export function Experience() {
         {/* 3. Education & Foundations */}
         <div className="space-y-4 pt-4">
           <div className="flex items-center gap-2 pt-2">
-            <span className="w-2 h-2 rounded-full bg-white/40" />
+            <span className="w-2 h-2 rounded-full bg-[var(--muted)]" />
             <span className="text-sm text-[var(--muted)] font-semibold">
               Education &amp; Domain Foundation
             </span>

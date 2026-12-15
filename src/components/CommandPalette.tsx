@@ -298,7 +298,7 @@ export function CommandPalette() {
                 <X className="w-3.5 h-3.5" />
               </button>
             )}
-            <kbd className="hidden sm:inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-mono bg-black/40 text-[var(--muted)] border border-white/5 ml-2">
+            <kbd className="hidden sm:inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-mono bg-[var(--surface-hover)] text-[var(--muted)] border border-[var(--border)] ml-2">
               ESC
             </kbd>
           </div>
@@ -328,16 +328,16 @@ export function CommandPalette() {
                     onMouseEnter={() => setSelectedIndex(idx)}
                     className={`flex items-center justify-between px-3 py-2.5 rounded-xl cursor-pointer transition-colors ${
                       isSelected
-                        ? 'bg-[var(--accent)] text-black dark:text-black font-medium'
-                        : 'text-[var(--text)] hover:bg-black/5 dark:hover:bg-white/5'
+                        ? 'bg-[var(--accent)] text-[var(--on-accent)] font-medium'
+                        : 'text-[var(--text)] hover:bg-[var(--surface-hover)]'
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <div
                         className={`p-1.5 rounded-lg border ${
                           isSelected
-                            ? 'bg-black/10 dark:bg-black/20 border-black/10 dark:border-black/20'
-                            : 'bg-black/5 dark:bg-black/30 border-[var(--border-subtle)]'
+                            ? 'bg-black/15 border-black/15 text-[var(--on-accent)]'
+                            : 'bg-[var(--surface-hover)] border-[var(--border-subtle)]'
                         }`}
                       >
                         {item.icon}
@@ -346,20 +346,20 @@ export function CommandPalette() {
                         <div className="text-xs font-medium truncate flex items-center gap-2">
                           <span>{item.title}</span>
                           {item.category === 'Navigation' && (
-                            <span className="text-[10px] font-mono text-[var(--muted-dark)] uppercase">
+                            <span className={`text-[10px] font-mono uppercase ${isSelected ? 'text-[var(--on-accent)]/80' : 'text-[var(--muted-dark)]'}`}>
                               Jump
                             </span>
                           )}
                         </div>
                         {item.description && (
-                          <div className={`text-[11px] truncate ${isSelected ? 'text-black/75 dark:text-black/75' : 'text-[var(--muted)]'}`}>
+                          <div className={`text-[11px] truncate ${isSelected ? 'text-[var(--on-accent)]/80' : 'text-[var(--muted)]'}`}>
                             {item.description}
                           </div>
                         )}
                       </div>
                     </div>
                     {isSelected && (
-                      <kbd className="text-[10px] font-mono text-black/70 dark:text-black/70 hidden sm:block">
+                      <kbd className="text-[10px] font-mono text-[var(--on-accent)]/80 hidden sm:block">
                         ↵ Enter
                       </kbd>
                     )}
@@ -370,15 +370,15 @@ export function CommandPalette() {
           </ul>
 
           {/* Footer Shortcuts */}
-          <div className="px-4 py-2 border-t border-[var(--border-subtle)] bg-black/40 flex items-center justify-between text-[11px] font-mono text-[var(--muted)]">
+          <div className="px-4 py-2 border-t border-[var(--border-subtle)] bg-[var(--surface-elevated)]/60 flex items-center justify-between text-[11px] font-mono text-[var(--muted)]">
             <div className="flex items-center gap-3">
               <span>
-                <kbd className="px-1 py-0.5 rounded bg-white/5 border border-white/10">↑</kbd>{' '}
-                <kbd className="px-1 py-0.5 rounded bg-white/5 border border-white/10">↓</kbd>{' '}
+                <kbd className="px-1 py-0.5 rounded bg-[var(--surface)] border border-[var(--border)]">↑</kbd>{' '}
+                <kbd className="px-1 py-0.5 rounded bg-[var(--surface)] border border-[var(--border)]">↓</kbd>{' '}
                 navigate
               </span>
               <span>
-                <kbd className="px-1 py-0.5 rounded bg-white/5 border border-white/10">↵</kbd> select
+                <kbd className="px-1 py-0.5 rounded bg-[var(--surface)] border border-[var(--border)]">↵</kbd> select
               </span>
             </div>
             <div className="flex items-center gap-1.5">

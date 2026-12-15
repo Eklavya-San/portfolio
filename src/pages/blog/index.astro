@@ -70,7 +70,7 @@ const blogSchema = {
         <BookOpen className="w-3.5 h-3.5" />
         <span>Knowledge Base</span>
       </div>
-      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[var(--color-text)] mb-4">
+      <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-medium tracking-[-0.04em] text-[var(--color-text)] mb-4">
         Engineering Notes, Tutorials & Findings
       </h1>
       <p class="text-base sm:text-lg text-[var(--color-text-muted)] max-w-3xl leading-relaxed">
@@ -89,7 +89,7 @@ const blogSchema = {
             aria-selected={idx === 0 ? "true" : "false"}
             aria-controls="posts-grid"
             data-category={cat}
-            class={`category-tab px-3 py-1.5 rounded-full text-xs font-mono transition-colors capitalize ${
+            class={`category-tab px-3 py-1.5 rounded-full text-xs font-mono transition-colors capitalize whitespace-nowrap shrink-0 cursor-pointer ${
               idx === 0
                 ? 'bg-[var(--color-text)] text-[var(--color-bg)] font-semibold'
                 : 'bg-[var(--color-surface)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] border border-[var(--color-border)]'
@@ -172,9 +172,9 @@ const blogSchema = {
         if (isMatch) matchedTab = tab;
         tab.setAttribute('aria-selected', isMatch ? 'true' : 'false');
         if (isMatch) {
-          tab.className = 'category-tab px-3 py-1.5 rounded-full text-xs font-mono transition-colors capitalize bg-[var(--color-text)] text-[var(--color-bg)] font-semibold';
+          tab.className = 'category-tab px-3 py-1.5 rounded-full text-xs font-mono transition-colors capitalize whitespace-nowrap shrink-0 cursor-pointer bg-[var(--color-text)] text-[var(--color-bg)] font-semibold';
         } else {
-          tab.className = 'category-tab px-3 py-1.5 rounded-full text-xs font-mono transition-colors capitalize bg-[var(--color-surface)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] border border-[var(--color-border)]';
+          tab.className = 'category-tab px-3 py-1.5 rounded-full text-xs font-mono transition-colors capitalize whitespace-nowrap shrink-0 cursor-pointer bg-[var(--color-surface)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] border border-[var(--color-border)]';
         }
       });
 

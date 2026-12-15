@@ -310,25 +310,27 @@ html.light svg rect[fill="rgba(0,0,0,0.4)"] {
 
 .orbit-stamp {
   position: absolute;
-  right: -12px;
-  top: 70px;
+  right: -10px;
+  bottom: -18px;
   display: none;
   place-items: center;
-  width: 82px;
-  height: 82px;
-  background: #c8f169;
-  color: #14221f;
+  width: 78px;
+  height: 78px;
+  background: var(--accent);
+  color: var(--on-accent);
   border-radius: 50%;
   transform: rotate(9deg);
-  border: 6px solid var(--surface);
-  box-shadow: 0 12px 30px rgba(20, 34, 31, 0.2);
-  font-size: 9px;
+  border: 5px solid var(--surface);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  font-size: 8.5px;
   text-align: center;
   font-family: var(--font-mono);
   line-height: 1.25;
   letter-spacing: -0.02em;
   font-weight: 800;
   z-index: 20;
+  pointer-events: none;
+  user-select: none;
 }
 
 @media (min-width: 640px) {
