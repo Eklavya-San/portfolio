@@ -9,7 +9,7 @@ draft: false
 
 In precision manufacturing, engineering drawings (blueprints) contain Critical-to-Quality (CTQ) geometric dimensioning and tolerancing (GD&T) specifications. Traditionally, quality engineers manually inspect 50+ page PDF drawings to transcribe nominal dimensions, upper tolerances, and lower tolerances into inspection quality plans.
 
-This guide details an automated pipeline that couples classical computer vision preprocessing with multi-modal LLMs to extract dimension tables reliably.
+This guide details an automated pipeline that couples classical computer vision preprocessing with multimodal LLMs to extract dimension tables reliably.
 
 ## Architectural Pipeline
 
@@ -17,7 +17,7 @@ The extraction architecture runs in three sequential phases:
 
 1. **High-Resolution Vector Rasterization**: Render CAD vector PDFs at 300 DPI to avoid anti-aliasing artifacts on fine dimension leaders.
 2. **Contour & Leader Line Detection**: Isolate dimension leader lines using OpenCV morphological gradients.
-3. **Visual Crop + Structured VLM Inference**: Crop bounded text regions with contextual geometry and pass them to a vision model with a strict JSON schema.
+3. **Visual Crop + Structured VLM Inference**: Crop bounded text regions with contextual geometry and pass them to a vision model with a strict JSON Schema.
 
 ## Step 1: Preprocessing & Bounding Box Detection
 
@@ -45,7 +45,7 @@ def extract_dimension_regions(image_path: str):
 
 ## Step 2: Structured Output Schema
 
-We supply the cropped feature regions to the multi-modal model with an enforceable JSON schema:
+We supply the cropped feature regions to the multimodal model with an enforceable JSON Schema:
 
 ```json
 {
@@ -68,6 +68,8 @@ We supply the cropped feature regions to the multi-modal model with an enforceab
 * **Rotated Dimensions**: Blueprints frequently place vertical dimension labels rotated by 90 or 270 degrees. Pre-calculating orientation using Hough line transforms avoids OCR failure.
 * **Fractional Tolerances**: Stamped drawings often use `±.005` shorthand. Schema pre-validators normalize these into standard float ranges (`+0.005` / `-0.005`).
 
-## Conclusion
+## Key Takeaways
 
-By isolating visual text regions prior to LLM reasoning, we eliminate hallucinated annotations and reduce token costs by 84% compared to full-page blueprint prompting.
+1. **Crop before reasoning**: Isolating visual text regions prior to LLM inference eliminates hallucinated annotations and reduces token costs by 84% compared to full-page blueprint prompting.
+2. **Normalize orientation deterministically**: Resolving 90° and 270° rotated labels via Hough transforms before VLM inference prevents silent misreads on dense vertical callouts.
+3. **Enforce strict schemas**: Post-extraction JSON Schema validation catches shorthand tolerance formatting before data reaches inspection plans.

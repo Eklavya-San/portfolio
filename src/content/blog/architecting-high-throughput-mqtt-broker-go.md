@@ -9,7 +9,7 @@ draft: false
 
 Industrial telemetry pipelines have distinct operating constraints compared to standard web traffic. A single shop-floor stamping press or CNC cell emits continuous sensor readings at 100 Hz. When scaling across dozens of factories with thousands of connected PLCs, connection overhead and heap allocations quickly degrade throughput.
 
-In this article, we break down the architectural decisions behind designing a high-throughput MQTT ingestion layer in Go that processes over 50,000 packets per second with sub-5ms latencies.
+In this article, we break down the architectural decisions behind designing a high-throughput MQTT ingestion layer in Go that processes over 50,000 packets per second with sub-5 ms P99 latencies.
 
 ## The Bottleneck: Heap Allocations at Scale
 
@@ -72,6 +72,10 @@ func StreamFrames(conn net.Conn, handler func([]byte)) error {
 ## Fan-Out Streaming & Backpressure
 
 When fan-out consumers slow down, unbounded channel buffers cause memory exhaustion. We apply token-bucket rate limiting paired with non-blocking channel drop semantics for non-critical sensor streams, and durable disk spillover for audit telemetry.
+
+### Ingestion Benchmark
+
+Measured across simulated 100 Hz PLC streams on a 4-core Linux edge node:
 
 | Ingestion Strategy | Throughput (msg/sec) | P99 Latency | Heap Allocation Rate |
 | :--- | :--- | :--- | :--- |

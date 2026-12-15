@@ -5,7 +5,7 @@ export const flagships: Flagship[] = [
     slug: 'machinewise',
     title: 'MachineWise',
     badge: 'Enterprise Production Case Study',
-    tagline: 'Industrial telemetry platform cutting time-series DB storage by 70%, architecting zero-loss disaster recovery, and streaming live factory dashboards.',
+    tagline: 'Industrial telemetry platform cutting time-series DB storage by 70% with zero-loss disaster recovery and 99.9%+ uptime.',
     stack: ['React', 'Vite', 'Node.js', 'Express', 'MongoDB', 'Redis', 'Docker Compose', 'MQTT'],
     metrics: [
       { label: 'DB Storage', value: '-70%' },
@@ -13,13 +13,13 @@ export const flagships: Flagship[] = [
       { label: 'Platform Uptime', value: '99.9%+' },
     ],
     caseStudy: {
-      problem: 'High-frequency CNC machine telemetry was bloating time-series database storage costs, while uncoordinated single-node architectures risked irreversible data loss during factory power and cluster failures.',
-      decision: 'Re-architected the persistence model to an event-driven on-change compression and tiered aggregation strategy, paired with automated daily archive backup pipelines across MongoDB replica sets.',
+      problem: 'High-frequency CNC telemetry was bloating time-series storage costs, while uncoordinated single-node setups risked irreversible data loss during factory power and cluster failures.',
+      decision: 'Re-architected persistence around event-driven on-change compression and tiered aggregation, paired with automated daily archive backup pipelines across MongoDB replica sets.',
       architectureKey: 'machinewise',
       results: [
-        'Slashed database storage consumption by over 70% while accelerating query execution for historical production reports.',
-        'Engineered automated daily archive-based backup and restoration pipelines across MongoDB replica sets, recovering corrupted clusters with 0 data loss.',
-        'Built responsive real-time web dashboards using React, Vite, and WebSockets for live CNC machine telemetry and OEE tracking.',
+        'Slashed database storage consumption by over 70% while accelerating historical production report queries.',
+        'Engineered automated daily archive backup and restoration pipelines across MongoDB replica sets, recovering corrupted clusters with 0 data loss.',
+        'Built real-time React, Vite, and WebSocket dashboards for live CNC telemetry and OEE tracking across 99.9%+ uptime deployments.',
       ],
     },
     repoUrl: undefined,

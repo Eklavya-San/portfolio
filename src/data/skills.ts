@@ -4,9 +4,10 @@ export const skills: SkillGroup[] = [
   {
     title: 'Backend & Distributed Systems',
     skills: [
+      { name: 'Core Java', highlight: true },
       { name: 'Go', highlight: true },
       { name: 'Node.js', highlight: true },
-      { name: 'TypeScript', highlight: true },
+      { name: 'Spring Boot' },
       { name: 'Event-Driven Architecture', highlight: true },
       { name: 'Redis Pub/Sub', highlight: true },
       { name: 'WebSockets', highlight: true },
