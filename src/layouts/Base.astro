@@ -36,7 +36,7 @@ const defaultSchema = {
     '@type': 'Person',
     name: 'Eklavya Ghodake',
     jobTitle: 'Software R&D Lead / Manager',
-    url: 'https://claudya.in',
+    url: siteUrl,
     image: `${siteUrl}/og/default.png`,
     description: description,
     sameAs: [
@@ -65,7 +65,8 @@ const defaultSchema = {
       name: 'IACSD CDAC Pune',
     },
   },
-  url: 'https://claudya.in',
+  url: canonicalURL,
+  inLanguage: 'en-US',
 };
 
 const jsonLd = schema || defaultSchema;
@@ -84,16 +85,19 @@ const jsonLd = schema || defaultSchema;
     <script is:inline>
       (function() {
         try {
-          const stored = localStorage.getItem('theme');
-          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          const theme = stored ? stored : (prefersDark ? 'dark' : 'dark');
-          const root = document.documentElement;
+          var stored = localStorage.getItem('theme');
+          var theme = (stored === 'light' || stored === 'dark') ? stored : 'dark';
+          var root = document.documentElement;
           if (theme === 'light') {
             root.classList.add('light');
             root.classList.remove('dark');
           } else {
             root.classList.add('dark');
             root.classList.remove('light');
+          }
+          var metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) {
+            metaTheme.setAttribute('content', theme === 'light' ? '#f2efe9' : '#0e1217');
           }
         } catch (e) {}
       })();
@@ -103,6 +107,7 @@ const jsonLd = schema || defaultSchema;
     <meta name="title" content={title} />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" type="application/rss+xml" title="Eklavya Ghodake | Engineering Notes & Tutorials" href="/rss.xml" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content={ogType} />
@@ -111,6 +116,9 @@ const jsonLd = schema || defaultSchema;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={fullOgImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
     <meta property="og:locale" content="en_US" />
 
     <!-- Twitter Card -->
@@ -121,6 +129,7 @@ const jsonLd = schema || defaultSchema;
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={fullOgImageUrl} />
+    <meta name="twitter:image:alt" content={title} />
 
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

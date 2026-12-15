@@ -7,11 +7,12 @@ export interface SitemapPage {
 
 export function generateSitemapXml(baseUrl: string, pages: SitemapPage[]): string {
   const defaultLastmod = new Date().toISOString().split('T')[0];
+  const normalizedBase = baseUrl.replace(/\/+$/, '');
 
   const urlsXml = pages
     .map(
       (page) => `  <url>
-    <loc>${baseUrl}/${page.url}</loc>
+    <loc>${normalizedBase}/${page.url.replace(/^\/+/, '')}</loc>
     <lastmod>${page.lastmod || defaultLastmod}</lastmod>
     <changefreq>${page.changefreq}</changefreq>
     <priority>${page.priority}</priority>

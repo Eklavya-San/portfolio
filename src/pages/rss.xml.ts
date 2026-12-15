@@ -11,10 +11,15 @@ export const GET: APIRoute = async (context) => {
     (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
   );
 
+  const siteUrl = context.site ? context.site.origin : 'https://claudya.in';
+
   return rss({
     title: 'Eklavya Ghodake | Engineering Notes & Tutorials',
     description: 'Technical findings, tutorials, and system architectures on high-throughput telemetry, MQTT, and industrial AI.',
-    site: context.site || 'https://claudya.in',
+    site: siteUrl,
+    xmlns: {
+      atom: 'http://www.w3.org/2005/Atom',
+    },
     items: sortedPosts.map((post) => ({
       title: post.data.title,
       pubDate: post.data.pubDate,
@@ -22,6 +27,6 @@ export const GET: APIRoute = async (context) => {
       categories: [post.data.category, ...post.data.tags],
       link: `/blog/${post.id}/`,
     })),
-    customData: `<language>en-us</language>`,
+    customData: `<language>en-us</language><atom:link href="${siteUrl}/rss.xml" rel="self" type="application/rss+xml" />`,
   });
 };
