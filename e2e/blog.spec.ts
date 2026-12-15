@@ -34,7 +34,7 @@ test.describe('Blog & SEO Features', () => {
 
     // Verify TOC links exist
     const tocLinks = page.locator('.toc-link');
-    await expect(tocLinks).toHaveCount(4);
+    await expect(tocLinks).toHaveCount(5);
 
     // Verify Schema.org JSON-LD exists in head
     const schemaScript = page.locator('script[type="application/ld+json"]');
