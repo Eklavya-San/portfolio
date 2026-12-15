@@ -77,7 +77,7 @@ export function Experience() {
               </div>
 
               {/* Role Card */}
-              <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 space-y-4 hover:border-[var(--border-focus)] transition-colors duration-200">
+              <div className="bento-card rounded-2xl p-6 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="space-y-1">
                     <h3 className="text-lg font-bold text-[var(--text)] group-hover:text-[var(--accent)] transition-colors">
@@ -149,7 +149,7 @@ export function Experience() {
               return (
                 <div
                   key={idx}
-                  className="brk rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 space-y-3 relative group hover:border-[var(--accent)]/50 transition-colors duration-300 overflow-hidden"
+                  className="brk bento-card rounded-2xl p-5 sm:p-6 space-y-3 relative group overflow-hidden"
                 >
                   {/* Rotating Technical Stamp */}
                   <div
@@ -208,7 +208,7 @@ export function Experience() {
             {education.map((edu, idx) => (
               <div
                 key={idx}
-                className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-2.5 flex flex-col justify-between hover:border-[var(--border-focus)] transition-colors"
+                className="bento-card rounded-2xl p-5 space-y-2.5 flex flex-col justify-between"
               >
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between gap-2 text-xs font-mono text-[var(--muted-dark)]">

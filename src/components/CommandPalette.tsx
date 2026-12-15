@@ -86,10 +86,10 @@ export function CommandPalette() {
       },
       {
         id: 'nav-skills',
-        title: 'Technical Skills',
+        title: 'Technical Skills & Problem Matcher',
         category: 'Navigation',
-        description: 'Languages, distributed systems, IoT, and AI tooling',
-        keywords: ['technologies', 'stack', 'languages', 'go', 'python', 'mqtt'],
+        description: 'Interactive capability matcher, languages, IoT, and AI tooling',
+        keywords: ['technologies', 'stack', 'languages', 'go', 'python', 'mqtt', 'matcher', 'problem'],
         icon: <Cpu className="w-4 h-4 text-emerald-400" />,
         action: () => {
           window.location.hash = '#skills';
@@ -292,7 +292,7 @@ export function CommandPalette() {
               <button
                 type="button"
                 onClick={() => setQuery('')}
-                className="p-1 rounded text-[var(--muted)] hover:text-white"
+                className="p-1 rounded text-[var(--muted)] hover:text-[var(--text)]"
                 aria-label="Clear search query"
               >
                 <X className="w-3.5 h-3.5" />
