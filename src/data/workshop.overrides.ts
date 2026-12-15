@@ -44,7 +44,7 @@ export const workshopOverrides: WorkshopCard[] = [
   {
     repo: 'mqtt-queue',
     title: 'mqtt-queue',
-    tagline: 'Queuing and logging MQTT topic messages',
+    tagline: 'Lightweight MQTT topic queuing and structured logging utility for edge nodes',
     tags: ['IoT', 'Networking', 'Developer Tools'],
     stack: ['JavaScript', 'Node.js', 'MQTT'],
     description: 'Lightweight queuing and logging utility for MQTT topic messages in edge computing environments.',

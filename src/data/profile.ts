@@ -14,10 +14,10 @@ export const profile: Profile = {
   title: 'Software R&D Lead / Manager | Full-Stack & Distributed Systems',
   location: 'Pune / Maharashtra, India',
   positioning:
-    'I build software for the factory floor: real-time telemetry, distributed streaming pipelines, and AI that reads engineering drawings.',
+    'Software for the factory floor — real-time telemetry, distributed streaming, and AI that reads engineering drawings.',
   bio: [
-    'Software R&D Lead / Manager at Yantramedhavi India, architecting event-driven telemetry microservices, zero-loss disaster recovery, and edge services for industrial manufacturing.',
-    'Creator of open-source developer tools including MQTT-GO (concurrent Go client) and CTQ-Extraction (AI drawing extraction skill).',
+    'Software R&D Lead / Manager at Yantramedhavi India with a Mechanical Engineering + CDAC PG-DAC foundation — leading Core Java/Spring Boot & Node.js microservices, zero-loss MongoDB DR, and on-prem Linux edge pipelines.',
+    'Creator of open-source developer tools, MCP servers, and AI agent skills including MQTT-GO, CTQ-Extraction (ASME Y14.5 GD&T), dsh-agent-mcp, and use-shadcn.',
   ],
   links: profileLinks,
   todos: [
