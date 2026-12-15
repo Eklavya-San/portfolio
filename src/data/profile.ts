@@ -20,13 +20,5 @@ export const profile: Profile = {
     'Creator of open-source developer tools, MCP servers, and AI agent skills including MQTT-GO, CTQ-Extraction (ASME Y14.5 GD&T), dsh-agent-mcp, and use-shadcn.',
   ],
   links: profileLinks,
-  todos: [
-    'TODO(eklavya): confirm YouTube channel @developer_by_choice is live; otherwise drop the community section',
-    'TODO(eklavya): confirm you are comfortable publishing 99.9%+ platform uptime metric',
-    'TODO(eklavya): confirm industrial protocol experience (Fanuc FOCAS) beyond driver fork',
-    'TODO(eklavya): consolidate document_rag / RAG repos and add README',
-    'TODO(eklavya): provide description and screenshot for ai-vision-annotator before listing',
-    'TODO(eklavya): provide description and screenshot for ai-procurement-auditor before listing',
-    'TODO(eklavya): provide merged PR links for open-source contributions',
-  ],
+  todos: [],
 };

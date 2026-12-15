@@ -135,9 +135,13 @@ describe('Task 6: Experience Timeline, Talks, and Education', () => {
 
 describe('Task 6: Community Section Conditional Logic', () => {
   it('correctly reports YouTube unconfirmed when pending TODO is present', () => {
-    // Current profile has YouTube TODO:
-    // 'TODO(eklavya): confirm YouTube channel @developer_by_choice is live; otherwise drop the community section'
-    const isConfirmed = checkYoutubeConfirmed(profile);
+    const mockProfileWithTodo = {
+      ...profile,
+      todos: [
+        'TODO(eklavya): confirm YouTube channel @developer_by_choice is live; otherwise drop the community section',
+      ],
+    };
+    const isConfirmed = checkYoutubeConfirmed(mockProfileWithTodo);
     expect(isConfirmed).toBe(false);
   });
 
