@@ -10,7 +10,7 @@ export const GET: APIRoute = async ({ site }) => {
     { url: 'work/machinewise/', changefreq: 'monthly', priority: '0.8' },
     { url: 'work/mqtt-go/', changefreq: 'monthly', priority: '0.8' },
     { url: 'work/ctq-extraction/', changefreq: 'monthly', priority: '0.8' },
-    { url: 'resume/', changefreq: 'monthly', priority: '0.7' },
+    // Note: /resume/ is excluded from sitemap URLs because it is a noindex redirect to the PDF
     { url: 'blog/', changefreq: 'weekly', priority: '0.9' },
   ];
 

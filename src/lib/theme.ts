@@ -19,6 +19,12 @@ export function setTheme(theme: Theme) {
     root.classList.add('dark');
     root.classList.remove('light');
   }
+  if (typeof document.querySelector === 'function') {
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', theme === 'light' ? '#f2efe9' : '#0e1217');
+    }
+  }
   try {
     localStorage.setItem('theme', theme);
   } catch {

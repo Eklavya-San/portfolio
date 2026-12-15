@@ -29,3 +29,9 @@ Eklavya Ghodake is a Software R&D Lead and Senior Software Engineer based in Pun
 - [dsh-agent-mcp](https://github.com/Eklavya-San/dsh-agent-mcp): MCP server connecting Antigravity and Claude Code to DeepSeek Harness for $0-cost autonomous coding.
 - [mqtt-queue](https://github.com/Eklavya-San/mqtt-queue): High-throughput queueing and logging for MQTT topic messages.
 - [Document RAG](https://github.com/Eklavya-San/document_rag): On-premise retrieval augmented generation with local LLMs and zero data egress.
+
+## Engineering Notes & Syndication
+
+- [Blog](https://claudya.in/blog/): Technical articles on high-throughput MQTT brokers in Go and CV/LLM extraction on engineering drawings.
+- [RSS Feed](https://claudya.in/rss.xml)
+- [Sitemap](https://claudya.in/sitemap.xml)
