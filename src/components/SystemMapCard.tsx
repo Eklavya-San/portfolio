@@ -28,9 +28,9 @@ export function SystemMapCard() {
           <button
             type="button"
             onClick={() => setView('map')}
-            className={`px-3 py-1 rounded-full transition-colors duration-150 ${
+            className={`px-3 py-1 rounded-full transition-colors duration-150 cursor-pointer ${
               view === 'map'
-                ? 'bg-[#14221f] text-[#c8f169] font-bold shadow-xs'
+                ? 'bg-[var(--accent)] text-[var(--on-accent)] font-bold shadow-xs'
                 : 'text-[var(--muted)] hover:text-[var(--text)]'
             }`}
           >
@@ -39,13 +39,13 @@ export function SystemMapCard() {
           <button
             type="button"
             onClick={() => setView('telemetry')}
-            className={`px-3 py-1 rounded-full transition-colors duration-150 flex items-center gap-1.5 ${
+            className={`px-3 py-1 rounded-full transition-colors duration-150 flex items-center gap-1.5 cursor-pointer ${
               view === 'telemetry'
-                ? 'bg-[#14221f] text-[#c8f169] font-bold shadow-xs'
+                ? 'bg-[var(--accent)] text-[var(--on-accent)] font-bold shadow-xs'
                 : 'text-[var(--muted)] hover:text-[var(--text)]'
             }`}
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#c8f169]" />
+            <span className={`w-1.5 h-1.5 rounded-full ${view === 'telemetry' ? 'bg-[var(--on-accent)]' : 'bg-[var(--accent)]'}`} />
             <span>Telemetry Bus</span>
           </button>
         </div>
@@ -156,7 +156,7 @@ export function SystemMapCard() {
             </div>
 
             {/* Footer Row */}
-            <div className="flex items-center justify-between border-t border-white/10 pt-4 font-mono text-[10px] text-[#8fa39a]">
+            <div className="flex items-center justify-between border-t border-white/10 pt-4 sm:pr-20 font-mono text-[10px] text-[#8fa39a]">
               <span>DESIGN FOR THE REAL WORLD</span>
               <strong className="text-[#c8f169] font-bold">Build · Connect · Reason</strong>
             </div>

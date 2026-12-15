@@ -7,12 +7,12 @@ interface NavProps {
 }
 
 const NAV_LINKS = [
-  { id: 'work', label: 'Work', desktopLabel: 'Open source', href: '/#work' },
-  { id: 'profile', label: 'Profile', desktopLabel: 'Profile', href: '/#profile' },
-  { id: 'experience', label: 'Experience', desktopLabel: 'Experience', href: '/#experience' },
-  { id: 'applied-ai', label: 'AI', desktopLabel: 'Applied AI', href: '/#applied-ai' },
-  { id: 'skills', label: 'Skills', desktopLabel: 'Skills', href: '/#skills' },
-  { id: 'blog', label: 'Blog', desktopLabel: 'Blog', href: '/blog' },
+  { id: 'work', label: 'Work', desktopLabel: 'Open source', href: '/#work', mobile: true },
+  { id: 'profile', label: 'Profile', desktopLabel: 'Profile', href: '/#profile', mobile: false },
+  { id: 'experience', label: 'Exp', desktopLabel: 'Experience', href: '/#experience', mobile: true },
+  { id: 'applied-ai', label: 'AI', desktopLabel: 'Applied AI', href: '/#applied-ai', mobile: false },
+  { id: 'skills', label: 'Skills', desktopLabel: 'Skills', href: '/#skills', mobile: true },
+  { id: 'blog', label: 'Blog', desktopLabel: 'Blog', href: '/blog', mobile: true },
 ] as const;
 
 export function Nav({ resumeUrl = '/Eklavya_Ghodake_Resume.pdf' }: NavProps) {
@@ -84,7 +84,7 @@ export function Nav({ resumeUrl = '/Eklavya_Ghodake_Resume.pdf' }: NavProps) {
             className="flex items-center gap-2 group px-2 py-1 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           >
             <span
-              className="grid place-items-center w-7 h-7 rounded-lg bg-[#14221f] text-[#c8f169] text-xs font-mono font-bold tracking-tight shadow-xs group-hover:scale-105 transition-transform"
+              className="grid place-items-center w-7 h-7 rounded-lg bg-[var(--accent)] text-[var(--on-accent)] text-xs font-mono font-bold tracking-tight shadow-xs group-hover:scale-105 transition-transform"
               aria-hidden="true"
             >
               EG.
@@ -109,10 +109,10 @@ export function Nav({ resumeUrl = '/Eklavya_Ghodake_Resume.pdf' }: NavProps) {
                   href={link.href}
                   role="menuitem"
                   aria-current={isActive ? 'page' : undefined}
-                  className={`px-3 py-1 rounded-full text-xs transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
+                  className={`px-3 py-1.5 rounded-full text-xs transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
                     isActive
-                      ? 'bg-black/10 dark:bg-white/10 text-[var(--text)] dark:text-white font-medium shadow-xs'
-                      : 'text-[var(--muted)] hover:text-[var(--text)] hover:bg-black/5 dark:hover:bg-white/5'
+                      ? 'bg-[var(--surface-elevated)] text-[var(--text)] font-medium shadow-xs'
+                      : 'text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--surface-hover)]'
                   }`}
                 >
                   {link.desktopLabel}
@@ -147,7 +147,7 @@ export function Nav({ resumeUrl = '/Eklavya_Ghodake_Resume.pdf' }: NavProps) {
             href={resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium text-[var(--muted)] hover:text-[var(--text)] hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            className="hidden sm:flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-medium text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--surface-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             aria-label="Download Résumé (opens in new tab)"
           >
             <FileText className="w-3.5 h-3.5" aria-hidden="true" />
@@ -157,7 +157,7 @@ export function Nav({ resumeUrl = '/Eklavya_Ghodake_Resume.pdf' }: NavProps) {
           {/* Primary CTA */}
           <a
             href="/#contact"
-            className="hidden sm:flex items-center gap-1 px-3.5 py-1 rounded-full text-xs font-semibold bg-[var(--accent)] text-[var(--on-accent)] hover:bg-[var(--accent-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white shadow-xs ml-1"
+            className="hidden sm:flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[var(--accent)] text-[var(--on-accent)] hover:bg-[var(--accent-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] shadow-xs ml-1"
           >
             <span>Let's talk</span>
             <ArrowRight className="w-3 h-3" aria-hidden="true" />
@@ -167,18 +167,19 @@ export function Nav({ resumeUrl = '/Eklavya_Ghodake_Resume.pdf' }: NavProps) {
 
       {/* Mobile Bottom Capsule Nav */}
       <nav
-        className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 flex md:hidden items-center justify-between w-[calc(100%-1.5rem)] max-w-sm px-3 py-2 rounded-full border border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-lg shadow-2xl shadow-black/80 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))]"
+        className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] left-1/2 -translate-x-1/2 z-40 flex md:hidden items-center justify-between gap-0.5 w-[calc(100%-1.5rem)] max-w-md px-2.5 py-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-lg shadow-2xl shadow-black/25 dark:shadow-black/80"
         aria-label="Mobile Navigation"
       >
-        {NAV_LINKS.map((link) => {
+        {NAV_LINKS.filter((l) => l.mobile).map((link) => {
           const isActive = activeSection === link.id;
           return (
             <a
               key={link.id}
               href={link.href}
-              className={`px-2.5 py-1.5 rounded-full text-xs font-medium transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center ${
+              aria-current={isActive ? 'page' : undefined}
+              className={`px-2.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap shrink-0 transition-colors min-h-[36px] flex items-center justify-center ${
                 isActive
-                  ? 'bg-black/10 dark:bg-white/15 text-[var(--text)] dark:text-white font-semibold'
+                  ? 'bg-[var(--surface-elevated)] text-[var(--text)] font-semibold shadow-xs'
                   : 'text-[var(--muted)] hover:text-[var(--text)]'
               }`}
             >
@@ -187,18 +188,20 @@ export function Nav({ resumeUrl = '/Eklavya_Ghodake_Resume.pdf' }: NavProps) {
           );
         })}
 
+        <span className="w-px h-4 bg-[var(--border)] shrink-0 mx-0.5" aria-hidden="true" />
+
         {/* Cmd+K trigger on mobile */}
         <button
           type="button"
           onClick={openCommandPalette}
           aria-label="Open command palette"
-          className="p-2 rounded-full text-[var(--muted)] hover:text-[var(--text)] hover:bg-white/5 transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
+          className="p-2 rounded-full text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--surface-hover)] transition-colors min-h-[40px] min-w-[40px] shrink-0 flex items-center justify-center cursor-pointer"
         >
           <Search className="w-4 h-4" aria-hidden="true" />
         </button>
 
         {/* Theme Toggle on mobile */}
-        <ThemeToggle className="min-h-[44px] min-w-[44px] border-none bg-transparent hover:bg-white/5" />
+        <ThemeToggle className="min-h-[40px] min-w-[40px] shrink-0 border-none bg-transparent hover:bg-[var(--surface-hover)]" />
 
         {/* Résumé button on mobile with accessible text */}
         <a
@@ -206,7 +209,7 @@ export function Nav({ resumeUrl = '/Eklavya_Ghodake_Resume.pdf' }: NavProps) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Download résumé"
-          className="p-2 rounded-full text-[var(--accent)] hover:text-white transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
+          className="p-2 rounded-full text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors min-h-[40px] min-w-[40px] shrink-0 flex items-center justify-center"
         >
           <FileText className="w-4 h-4" aria-hidden="true" />
           <span className="sr-only">Résumé</span>

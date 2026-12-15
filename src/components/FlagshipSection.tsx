@@ -1,10 +1,13 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { motion, AnimatePresence, useReducedMotion, LayoutGroup } from 'motion/react';
 import type { Flagship } from '../types/portfolio';
 import { FlagshipCard } from './FlagshipCard';
-import { CaseStudyView } from './CaseStudyView';
 import { motionTokens } from '../lib/motion';
+
+const CaseStudyView = lazy(() =>
+  import('./CaseStudyView').then((mod) => ({ default: mod.CaseStudyView }))
+);
 
 interface FlagshipSectionProps {
   flagships: Flagship[];
@@ -196,11 +199,19 @@ export function FlagshipSection({ flagships }: FlagshipSectionProps) {
                       {activeFlagship.tagline}
                     </Dialog.Description>
 
-                    <CaseStudyView
-                      flagship={activeFlagship}
-                      isStandalone={false}
-                      onClose={handleCloseOverlay}
-                    />
+                    <Suspense
+                      fallback={
+                        <div className="py-16 text-center font-mono text-xs text-[var(--muted)]">
+                          Loading case study architecture...
+                        </div>
+                      }
+                    >
+                      <CaseStudyView
+                        flagship={activeFlagship}
+                        isStandalone={false}
+                        onClose={handleCloseOverlay}
+                      />
+                    </Suspense>
                   </motion.div>
                 </Dialog.Content>
               </Dialog.Portal>
