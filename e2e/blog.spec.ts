@@ -7,7 +7,7 @@ test.describe('Blog & SEO Features', () => {
 
     // Verify header and articles render
     const cards = page.locator('.post-card');
-    await expect(cards).toHaveCount(2);
+    await expect(cards).toHaveCount(3);
 
     // Verify category filter tab changes active cards and syncs URL & ARIA
     const tutorialTab = page.locator('button[data-category="tutorial"]');
@@ -24,8 +24,8 @@ test.describe('Blog & SEO Features', () => {
     const architectureTab = page.locator('button[data-category="architecture"]');
     await expect(architectureTab).toHaveAttribute('aria-selected', 'true');
     const archCards = page.locator('.post-card:visible');
-    await expect(archCards).toHaveCount(1);
-    await expect(archCards.first()).toContainText('Architecting a High-Throughput MQTT Broker');
+    await expect(archCards).toHaveCount(2);
+    await expect(archCards.filter({ hasText: 'Architecting a High-Throughput MQTT Broker' })).toHaveCount(1);
   });
 
   test('verifies single post page has valid TechArticle schema, TOC, and Prev/Next nav', async ({ page }) => {

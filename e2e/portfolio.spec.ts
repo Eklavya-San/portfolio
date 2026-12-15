@@ -284,4 +284,44 @@ test.describe('Claudya Portfolio E2E & Accessibility Suite', () => {
     await darkToggleBtn.click();
     await expect(page.locator('html')).toHaveClass(/dark/);
   });
+
+  /* ==========================================================================
+     Test J: MQTT-GO Go 1.27 WASM Lab verification
+     ========================================================================== */
+  test('J: MQTT-GO lab: loads /wasm/mqtt-engine.wasm cleanly with 0 console errors and GO 1.27 WASM LIVE', async ({
+    page,
+  }) => {
+    const consoleErrors: string[] = [];
+    const pageErrors: string[] = [];
+
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') {
+        consoleErrors.push(msg.text());
+      }
+    });
+    page.on('pageerror', (err) => {
+      pageErrors.push(err.message);
+    });
+
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+
+    const wasmResponsePromise = page.waitForResponse(
+      (res) => res.url().includes('/wasm/mqtt-engine.wasm') && res.status() === 200
+    );
+
+    const mqttCardBtn = page
+      .locator('[aria-label="Flagship project selector"] button')
+      .filter({ hasText: 'MQTT-GO' })
+      .first();
+    await mqttCardBtn.scrollIntoViewIfNeeded();
+    await mqttCardBtn.click();
+
+    const wasmResponse = await wasmResponsePromise;
+    expect(wasmResponse.status()).toBe(200);
+
+    await expect(page.locator('text=GO 1.27 WASM LIVE').first()).toBeVisible({ timeout: 10000 });
+    expect(consoleErrors, `Console errors: ${consoleErrors.join('; ')}`).toEqual([]);
+    expect(pageErrors, `Page errors: ${pageErrors.join('; ')}`).toEqual([]);
+  });
 });
