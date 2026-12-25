@@ -17,7 +17,7 @@ export const profile: Profile = {
     'Software for the factory floor — real-time telemetry, distributed streaming, and AI that reads engineering drawings.',
   bio: [
     'Software R&D Lead / Manager at Yantramedhavi India with a Mechanical Engineering + CDAC PG-DAC foundation — leading Core Java/Spring Boot & Node.js microservices, zero-loss MongoDB DR, and on-prem Linux edge pipelines.',
-    'Creator of open-source developer tools, MCP servers, and AI agent skills including MQTT-GO, CTQ-Extraction (ASME Y14.5 GD&T), dsh-agent-mcp, and use-shadcn.',
+    'Creator of open-source systems, developer tools, MCP servers, and AI agent skills including MQTT-GO, CTQ-Extraction (ASME Y14.5 GD&T), IP PBX Live Monitoring Dashboard, dsh-agent-mcp, and use-shadcn.',
   ],
   links: profileLinks,
   todos: [],

@@ -49,4 +49,14 @@ export const workshopOverrides: WorkshopCard[] = [
     stack: ['JavaScript', 'Node.js', 'MQTT'],
     description: 'Lightweight queuing and logging utility for MQTT topic messages in edge computing environments.',
   },
+  {
+    repo: 'IP_PBX_Live_Monitoring_Dashboard',
+    title: 'IP PBX Live Monitoring Dashboard',
+    tagline: 'Real-time Telecom NOC control-plane simulator for up to 5,000 virtual SIP extensions with dedupe, out-of-order guards, and 7 fault/recovery scenarios',
+    tags: ['Distributed Systems', 'Real-Time', 'Observability'],
+    stack: ['TypeScript', 'Node.js', 'Socket.IO', 'MongoDB', 'React 19', 'Docker'],
+    demoUrl: 'https://pbx-monitor.claudya.in/',
+    repoUrl: 'https://github.com/Eklavya-San/IP_PBX_Live_Monitoring_Dashboard',
+    description: 'Control-plane event simulator (not live SIP/RTP sockets) monitoring up to 5,000 virtual SIP extensions behind a hexagonal PbxAdapter (Asterisk AMI / FreeSWITCH ESL ready). Routes canonical EventEnvelope events through 50,000-ID deduplication and out-of-order guards into 7-day MongoDB TTL storage (with in-memory fallback), 7 fault/recovery scenarios, and multi-tab Socket.IO sync with REST resync.',
+  },
 ];
